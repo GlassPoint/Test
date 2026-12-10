@@ -792,10 +792,12 @@ padding:5px
 padding:3px 2px  
 }  
   
-.invoice-lower{  
-grid-template-columns:1fr 1fr;  
-gap:6px  
-}  
+.invoice-lower{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:6px;
+page-break-before:auto;
+}
   
 .invoice-lower-box{  
 font-size:8px;  
@@ -1335,7 +1337,7 @@ TEL : 255 610 100 385
 <th>AMOUNT</th>  
 <th>REMARK</th>  
 </tr>  
-</thead>  <tbody id="invoiceGlassRows"></tbody>  </table> <div class="invoice-lower" style="page-break-before:always; break-inside:avoid;">  <div class="invoice-lower-title">  
+</thead>  <tbody id="invoiceGlassRows"></tbody>  </table>  <div class="invoice-lower">  <div class="invoice-lower-box">  <div class="invoice-lower-title">  
 BANK / PAYMENT DETAILS  
 </div>  <div class="invoice-lower-row">  
 <span>ACCOUNT NAME</span>  
