@@ -1108,7 +1108,7 @@ border-bottom:none !important;
 }
 
 
-</style>  </head>  <body>  <div class="container">  <div class="card header">  <div>  
+</style> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  </head>  <body>  <div class="container">  <div class="card header">  <div>  
 <h1>JAVA GLASS LTD</h1>  
 <small>Glass Order & Proforma Invoice System</small>  
 </div>  <div class="header-actions">  <button  
@@ -6061,9 +6061,7 @@ URL.revokeObjectURL(url);
 toast("DATABASE EXPORTED.");  
   
 }  
-var datePart = y + m + d;
-if(settings.invoiceDateFormat === "YYYY-MM-DD"){ datePart = y + "-" + m + "-" + d; }
-var prefix = datePart + "-" + getSellerInitials();
+
   
 /* =========================================================  
    INVOICE PATTERN  
@@ -7378,7 +7376,7 @@ ${money(data.accessorySubtotal)}
 <tr class="invoice-grand-row">
 <td colspan="6"></td>
 <td class="invoice-summary-label">GRAND TOTAL</td>
-<td class="invoice-grand-number">${money(data.accessoryOnly ? data.grandTotal : data.grandTotal + (data.accessorySubtotal||0))}</td>
+<td class="invoice-grand-number">${money(data.accessoryOnly ? data.grandTotal : data.grandTotal + (data.accessorySubtotal||0) - (data.accessoryDiscount||0))}</td>
 <td></td>
 </tr>
 `;
@@ -8496,5 +8494,57 @@ function fixAllQtyTotals(){
 // setInterval(fixAllQtyTotals, 500);
 // document.addEventListener('DOMContentLoaded', function(){ setTimeout(fixAllQtyTotals, 500); });
 // ===== QTY TOTAL V3 - KILA SEHEMU PEKE YAKE - END =====
+// ===== SUPABASE - JAVAGLASS - IMESHAKAMILIKA =====
+// USIBADILISHE CHOCHOTE HAPA - VYOTE NIMESHAWEKA
+const SUPABASE_URL = "https://ktebpqezyqcdufbslzyu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_FTXkFZHIajbhIY7NaGidDg_zMsxdIny";
+const BOSS_EMAIL = "khaledswalehe255@gmail.com";
+const BOSS_USER_ID = "08b77138-6e7c-4c28-bfbb-906ab9b58bc1";
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// LOGIN - wewe peke yako
+async function login(email, password){
+  if(email !== BOSS_EMAIL){ alert("Hauruhusiwi"); return; }
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if(error) alert("Password sio sahihi");
+  else {
+    if(data.user.id !== BOSS_USER_ID){ alert("Hauruhusiwi"); return; }
+    alert("Karibu Boss, umeingia");
+    loadInvoices();
+  }
+}
+
+// HIFADHI INVOICE - badala ya localStorage
+async function saveInvoiceToCloud(invoice){
+  const { data: { user } } = await supabase.auth.getUser();
+  const { error } = await supabase.from('invoices').insert({
+    invoice_no: invoice.invoice_no,
+    customer_name: invoice.customer_name,
+    phone: invoice.phone,
+    items: invoice.items,
+    total: invoice.total,
+    status: invoice.status || 'pending',
+    user_id: user.id
+  });
+  if(error) alert("Imeshindwa kuhifadhi: " + error.message);
+  else alert("Imesave! Ukifungua PC utaikuta hapo hapo");
+}
+
+// PAKIA INVOICE - sim na PC zinaona kitu kimoja
+async function loadInvoices(){
+  const { data } = await supabase.from('invoices')
+    .select('*')
+    .order('created_at', { ascending: false });
+  console.log(data);
+  return data;
+}
+
+// LIVE SYNC - ukiandika sim, PC inaona papo hapo bila refresh
+supabase.channel('invoices-live')
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'invoices' }, () => {
+    loadInvoices();
+  })
+  .subscribe();
 </script></body>  
 </html>
