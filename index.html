@@ -36,7 +36,7 @@ box.style.cssText='position:fixed;inset:0;background:#061426;color:#fff;z-index:
 box.innerHTML='<div><h2>JAVA GLASS</h2><p>Inaunganisha...</p></div>';
 document.documentElement.appendChild(box);
 setTimeout(function(){
- if(box.parentNode&&localStorage.getItem('JG_ACTIVE_ORDER')){
+ if(box.parentNode&&box.textContent.indexOf('INGIA')===-1&&localStorage.getItem('JG_ACTIVE_ORDER')){
   box.remove();
   var bar=document.createElement('div');
   bar.textContent='⚠️ OFFLINE MODE - Internet ikirudi itasync.';
