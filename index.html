@@ -12,7 +12,7 @@ h1{font-size:22px;text-align:center}
 #search{width:100%;padding:13px;border-radius:10px;border:none;font-size:15px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#0b2942;border:1px solid #2b6388;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:110px;object-fit:cover;display:block;background:#fff}
+.card img{width:100%;height:120px;object-fit:contain;display:block;background:#fff}
 .info{padding:10px}
 .name{font-weight:800;font-size:13px;min-height:32px}
 .spec{color:#9bb8cf;font-size:11px;margin:2px 0 8px}
@@ -25,24 +25,11 @@ h1{font-size:22px;text-align:center}
 #sendBtn{width:100%;padding:15px;border:none;border-radius:12px;background:#25D366;color:#fff;font-size:16px;font-weight:900}
 #sendBtn:disabled{opacity:.4}
 #custName{width:100%;padding:11px;border-radius:8px;border:none;margin-bottom:8px;font-size:14px}
-#adminBox{display:none;background:#fff;color:#111;border-radius:12px;padding:12px;margin-bottom:12px}
-#adminBox textarea{width:100%;height:70px;padding:8px;border:1px solid #999;border-radius:8px}
-#adminBox button{width:100%;padding:12px;margin-top:8px;border:none;border-radius:8px;background:#0b5ed7;color:#fff;font-weight:900}
-#adminBox table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
-#adminBox td,#adminBox th{border:1px solid #ccc;padding:5px;text-align:left}
 </style>
 </head>
 <body>
 <h1>JAVA GLASS LTD</h1>
 <div class="sub">Chagua vifaa unavyohitaji, kisha tuma order yako WhatsApp</div>
-
-<div id="adminBox">
-  <b>🔐 SEHEMU YAKO: Bandika Order Ref hapa</b>
-  <textarea id="refInput" placeholder="JG-..."></textarea>
-  <button onclick="decodeRef()">FUNGUA ORDER</button>
-  <div id="adminResult"></div>
-</div>
-
 <input id="search" placeholder="🔎 Tafuta kifaa...">
 <div class="grid" id="grid"></div>
 
@@ -54,9 +41,8 @@ h1{font-size:22px;text-align:center}
 
 <script>
 var WHATSAPP = "255789520753";
-var ADMIN_PIN = "1234"; /* BADILISHA PIN YAKO HAPA */
+var OWNER_EMAIL = "khaledswalehe255@gmail.com";
 
-/* id = code ya ndani (mteja haioni), price = bei ya juu */
 var ITEMS = [
  {id:"20115",   name:"Stainless Steel Glass Clip Spider", spec:"Z-090A",        price:6500},
  {id:"22001",   name:"Rubber Strip",        spec:"10MM",          price:5900},
@@ -92,10 +78,7 @@ var ITEMS = [
  {id:"22018-2", name:"Door Lock",           spec:"Matt Black",    price:35000},
  {id:"22019",   name:"Three Words Hinge",   spec:"Plastic",       price:5000}
 ];
-ITEMS.forEach(function(it){
-  it.img = "https://placehold.co/400x300/0B5ED7/fff?text=" +
-           encodeURIComponent(it.name);
-});
+ITEMS.forEach(function(it){ it.img = "images/" + it.id + ".jpg"; });
 
 var cart = {};
 function money(n){return n.toLocaleString('en-US');}
@@ -110,7 +93,9 @@ function render(filter){
     var card=document.createElement('div');
     card.className='card';
     card.innerHTML=
-      '<img src="'+it.img+'">'+
+      '<img src="'+it.img+'" onerror="this.onerror=null;this.src=\''+
+        'https://placehold.co/400x300/0B5ED7/fff?text='+
+        encodeURIComponent(it.name)+'\'">'+
       '<div class="info">'+
         '<div class="name">'+it.name+'</div>'+
         '<div class="spec">'+it.spec+'</div>'+
@@ -148,50 +133,43 @@ function renderCart(){
 document.getElementById('search').addEventListener('input',function(){
   render(this.value.toLowerCase());
 });
+
 document.getElementById('sendBtn').onclick=function(){
   var ids=Object.keys(cart);
   var name=document.getElementById('custName').value.trim();
-  var ref='JG-'+ids.map(function(id){
-    return id.replace(/-/g,'.')+'x'+cart[id];
-  }).join('_');
+
+  /* 1) KIMYA KIMYA KWAKO: code + bei + total kwa email */
+  var total=0;
+  var ownerLines=ids.map(function(id){
+    var it=ITEMS.find(function(x){return x.id===id;});
+    var amt=it.price*cart[id]; total+=amt;
+    return id+' | '+it.name+' ('+it.spec+') | x'+cart[id]+
+           ' | '+money(it.price)+' | '+money(amt);
+  });
+  ownerLines.push('TOTAL: '+money(total)+' TZS');
+  if(name)ownerLines.push('Mteja: '+name);
+
+  fetch('https://formsubmit.co/ajax/'+OWNER_EMAIL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      _subject:'JAVA GLASS ORDER - '+(name||'Mteja'),
+      order:ownerLines.join('\n')
+    })
+  }).catch(function(){});
+
+  /* 2) WHATSAPP: majina tu, hakuna code wala bei */
   var lines=['Habari JAVA GLASS, nahitaji vifaa vifuatavyo:',''];
   ids.forEach(function(id){
     var it=ITEMS.find(function(x){return x.id===id;});
     lines.push('- '+it.name+' ('+it.spec+') x '+cart[id]);
   });
-  lines.push('','Order Ref: '+ref);
-  if(name)lines.push('Jina: '+name);
-  window.open('https://wa.me/'+WHATSAPP+'?text='+
-    encodeURIComponent(lines.join('\n')),'_blank');
+  if(name)lines.push('','Jina: '+name);
+  setTimeout(function(){
+    window.open('https://wa.me/'+WHATSAPP+'?text='+
+      encodeURIComponent(lines.join('\n')),'_blank');
+  },600);
 };
-
-/* ===== SEHEMU YAKO: fungua na ?admin=1 mwisho wa link ===== */
-if(location.search.indexOf('admin=1')!==-1){
-  if(prompt('Ingiza PIN yako:')===ADMIN_PIN){
-    document.getElementById('adminBox').style.display='block';
-  }
-}
-function decodeRef(){
-  var txt=document.getElementById('refInput').value.trim();
-  var m=txt.match(/JG-([0-9._x]+)/);
-  var out=document.getElementById('adminResult');
-  if(!m){out.innerHTML='Ref haikueleweka';return;}
-  var total=0, rows='';
-  m[1].split('_').forEach(function(part){
-    var p=part.split('x');
-    var id=p[0].replace(/\./g,'-'), qty=parseInt(p[1])||0;
-    var it=ITEMS.find(function(x){return x.id===id;});
-    if(!it)return;
-    var amt=it.price*qty; total+=amt;
-    rows+='<tr><td>'+id+'</td><td>'+it.name+'<br><small>'+it.spec+
-      '</small></td><td>'+qty+'</td><td>'+money(it.price)+
-      '</td><td>'+money(amt)+'</td></tr>';
-  });
-  out.innerHTML='<table><tr><th>CODE</th><th>KIFAA</th><th>QTY</th>'+
-    '<th>BEI YA JUU</th><th>AMOUNT</th></tr>'+rows+
-    '<tr><td colspan="4"><b>TOTAL</b></td><td><b>'+money(total)+
-    ' TZS</b></td></tr></table>';
-}
 render('');
 </script>
 </body>
