@@ -6,30 +6,43 @@
 <title>JAVA GLASS - Vifaa</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#061426;color:#fff;padding:12px;padding-bottom:110px}
+body{background:#061426;color:#fff;padding:12px;padding-bottom:130px}
 h1{font-size:22px;text-align:center}
 .sub{text-align:center;color:#9bb8cf;font-size:12px;margin:4px 0 12px}
 #search{width:100%;padding:13px;border-radius:10px;border:none;font-size:15px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#0b2942;border:1px solid #2b6388;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:120px;object-fit:cover;display:block;background:#fff}
+.card img{width:100%;height:110px;object-fit:cover;display:block;background:#fff}
 .info{padding:10px}
-.name{font-weight:800;font-size:14px;min-height:34px}
-.code{color:#9bb8cf;font-size:11px;margin:2px 0 8px}
+.name{font-weight:800;font-size:13px;min-height:32px}
+.spec{color:#9bb8cf;font-size:11px;margin:2px 0 8px}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{width:36px;height:36px;border:none;border-radius:8px;background:#232aeb;color:#fff;font-size:20px;font-weight:900}
 .qty span{flex:1;text-align:center;font-weight:900;font-size:17px}
 .add{width:100%;padding:11px;border:none;border-radius:8px;background:#20b66b;color:#fff;font-weight:900}
 #cartBar{position:fixed;left:0;right:0;bottom:0;background:#0b2942;border-top:2px solid #f59342;padding:12px}
-#cartList{font-size:13px;margin-bottom:8px;max-height:90px;overflow:auto}
+#cartList{font-size:13px;margin-bottom:8px;max-height:80px;overflow:auto}
 #sendBtn{width:100%;padding:15px;border:none;border-radius:12px;background:#25D366;color:#fff;font-size:16px;font-weight:900}
 #sendBtn:disabled{opacity:.4}
-input#custName{width:100%;padding:11px;border-radius:8px;border:none;margin-bottom:8px;font-size:14px}
+#custName{width:100%;padding:11px;border-radius:8px;border:none;margin-bottom:8px;font-size:14px}
+#adminBox{display:none;background:#fff;color:#111;border-radius:12px;padding:12px;margin-bottom:12px}
+#adminBox textarea{width:100%;height:70px;padding:8px;border:1px solid #999;border-radius:8px}
+#adminBox button{width:100%;padding:12px;margin-top:8px;border:none;border-radius:8px;background:#0b5ed7;color:#fff;font-weight:900}
+#adminBox table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+#adminBox td,#adminBox th{border:1px solid #ccc;padding:5px;text-align:left}
 </style>
 </head>
 <body>
 <h1>JAVA GLASS LTD</h1>
 <div class="sub">Chagua vifaa unavyohitaji, kisha tuma order yako WhatsApp</div>
+
+<div id="adminBox">
+  <b>🔐 SEHEMU YAKO: Bandika Order Ref hapa</b>
+  <textarea id="refInput" placeholder="JG-..."></textarea>
+  <button onclick="decodeRef()">FUNGUA ORDER</button>
+  <div id="adminResult"></div>
+</div>
+
 <input id="search" placeholder="🔎 Tafuta kifaa...">
 <div class="grid" id="grid"></div>
 
@@ -40,67 +53,95 @@ input#custName{width:100%;padding:11px;border-radius:8px;border:none;margin-bott
 </div>
 
 <script>
-/* ===== Namba ya WhatsApp ya kupokea order ===== */
 var WHATSAPP = "255789520753";
+var ADMIN_PIN = "1234"; /* BADILISHA PIN YAKO HAPA */
 
-/* ===== VIFAA: code, jina, picha ===== */
+/* id = code ya ndani (mteja haioni), price = bei ya juu */
 var ITEMS = [
- {code:"Z-020", name:"Glass Door Lock",        img:"https://placehold.co/400x300/0B5ED7/fff?text=Z-020"},
- {code:"Z-035", name:"Patch Fitting",          img:"https://placehold.co/400x300/20b66b/fff?text=Z-035"},
- {code:"H-112", name:"Door Handle Stainless",  img:"https://placehold.co/400x300/f59342/111?text=H-112"},
- {code:"H-118", name:"Glass Hinge",            img:"https://placehold.co/400x300/5c63ff/fff?text=H-118"},
- {code:"R-204", name:"Sliding Roller",         img:"https://placehold.co/400x300/d93636/fff?text=R-204"},
- {code:"S-310", name:"Spider Fitting",         img:"https://placehold.co/400x300/123b4a/fff?text=S-310"},
- {code:"C-415", name:"Aluminium Channel",      img:"https://placehold.co/400x300/2b6388/fff?text=C-415"},
- {code:"G-520", name:"Silicone Sealant",       img:"https://placehold.co/400x300/9bb8cf/111?text=G-520"}
+ {id:"20115",   name:"Stainless Steel Glass Clip Spider", spec:"Z-090A",        price:6500},
+ {id:"22001",   name:"Rubber Strip",        spec:"10MM",          price:5900},
+ {id:"22002",   name:"Rubber Strip Magnetic",spec:"10MM",         price:18000},
+ {id:"22003-1", name:"Securing Clip",       spec:"304 Silver",    price:8000},
+ {id:"22003-2", name:"Securing Clip",       spec:"304 Matt Black",price:10000},
+ {id:"22004-1", name:"Securing Clip",       spec:"304 B.L",       price:8000},
+ {id:"22004-2", name:"Securing Clip",       spec:"304 Matt Black",price:10000},
+ {id:"22005-1", name:"Bathroom Clip",       spec:"304 Silver",    price:25000},
+ {id:"22005-2", name:"Bathroom Clip",       spec:"304 Matt Black",price:30000},
+ {id:"22006-1", name:"Bathroom Clip",       spec:"304 Silver",    price:30000},
+ {id:"22006-2", name:"Bathroom Clip",       spec:"304 Matt Black",price:30000},
+ {id:"22007",   name:"Small Hanging Wheel", spec:"Z-7508B",       price:18000},
+ {id:"22008-1", name:"Door Handle",         spec:"30x60 B.L",     price:18000},
+ {id:"22008-2", name:"Door Handle",         spec:"30x60 Matt Black",price:24000},
+ {id:"22009-1", name:"Door Handle",         spec:"32x600(400) B.L",price:30000},
+ {id:"22009-2", name:"Door Handle",         spec:"32x600(400) Matt Black",price:35000},
+ {id:"22010-1", name:"Door Handle",         spec:"32x800(600) B.L",price:40000},
+ {id:"22010-2", name:"Door Handle",         spec:"32x800(600) Matt Black",price:45000},
+ {id:"22011-1", name:"Bathroom Door Handle",spec:"304 Silver",    price:30000},
+ {id:"22011-2", name:"Bathroom Door Handle",spec:"304 Matt Black",price:35000},
+ {id:"22012",   name:"Floor Spring",        spec:"304 Silver",    price:100000},
+ {id:"22013",   name:"Floor Spring",        spec:"304 Silver",    price:120000},
+ {id:"22014-1", name:"Door Clamp (Bottom)", spec:"304 Silver",    price:18000},
+ {id:"22014-2", name:"Door Clamp (Bottom)", spec:"304 Matt Black",price:25000},
+ {id:"22015-1", name:"Door Clamp (Top)",    spec:"304 Silver",    price:20000},
+ {id:"22015-2", name:"Door Clamp (Top)",    spec:"304 Matt Black",price:25000},
+ {id:"22016-1", name:"Door Clamp (Curved)", spec:"304 Silver",    price:30000},
+ {id:"22016-2", name:"Door Clamp (Curved)", spec:"304 Matt Black",price:35000},
+ {id:"22017-1", name:"Door Lock",           spec:"304 Silver",    price:30000},
+ {id:"22017-2", name:"Door Lock",           spec:"304 Matt Black",price:35000},
+ {id:"22018-1", name:"Door Lock",           spec:"304 Silver",    price:30000},
+ {id:"22018-2", name:"Door Lock",           spec:"Matt Black",    price:35000},
+ {id:"22019",   name:"Three Words Hinge",   spec:"Plastic",       price:5000}
 ];
+ITEMS.forEach(function(it){
+  it.img = "https://placehold.co/400x300/0B5ED7/fff?text=" +
+           encodeURIComponent(it.name);
+});
 
 var cart = {};
+function money(n){return n.toLocaleString('en-US');}
 
 function render(filter){
   var grid=document.getElementById('grid');
   grid.innerHTML='';
   ITEMS.filter(function(it){
-    return !filter || it.name.toLowerCase().indexOf(filter)!==-1
-                   || it.code.toLowerCase().indexOf(filter)!==-1;
+    return !filter || (it.name+' '+it.spec).toLowerCase().indexOf(filter)!==-1;
   }).forEach(function(it){
-    var q=cart[it.code]||0;
+    var q=cart[it.id]||0;
     var card=document.createElement('div');
     card.className='card';
     card.innerHTML=
-      '<img src="'+it.img+'" alt="'+it.name+'">'+
+      '<img src="'+it.img+'">'+
       '<div class="info">'+
         '<div class="name">'+it.name+'</div>'+
-        '<div class="code">'+it.code+'</div>'+
+        '<div class="spec">'+it.spec+'</div>'+
         (q===0
-          ? '<button class="add" onclick="changeQty(\''+it.code+'\',1)">+ ONGEZA</button>'
+          ? '<button class="add" onclick="changeQty(\''+it.id+'\',1)">+ ONGEZA</button>'
           : '<div class="qty">'+
-              '<button onclick="changeQty(\''+it.code+'\',-1)">−</button>'+
+              '<button onclick="changeQty(\''+it.id+'\',-1)">−</button>'+
               '<span>'+q+'</span>'+
-              '<button onclick="changeQty(\''+it.code+'\',1)">+</button>'+
+              '<button onclick="changeQty(\''+it.id+'\',1)">+</button>'+
             '</div>')+
       '</div>';
     grid.appendChild(card);
   });
   renderCart();
 }
-function changeQty(code,delta){
-  cart[code]=(cart[code]||0)+delta;
-  if(cart[code]<=0)delete cart[code];
+function changeQty(id,delta){
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0)delete cart[id];
   render(document.getElementById('search').value.toLowerCase());
 }
 function renderCart(){
-  var codes=Object.keys(cart);
+  var ids=Object.keys(cart);
   var box=document.getElementById('cartList');
   var btn=document.getElementById('sendBtn');
-  if(!codes.length){
+  if(!ids.length){
     box.textContent='Hujachagua kifaa chochote bado';
-    btn.disabled=true;
-    return;
+    btn.disabled=true; return;
   }
-  box.innerHTML='<b>Umechagua:</b><br>'+codes.map(function(c){
-    var it=ITEMS.find(function(x){return x.code===c;});
-    return '• '+it.name+' x '+cart[c];
+  box.innerHTML='<b>Umechagua:</b><br>'+ids.map(function(id){
+    var it=ITEMS.find(function(x){return x.id===id;});
+    return '• '+it.name+' ('+it.spec+') x '+cart[id];
   }).join('<br>');
   btn.disabled=false;
 }
@@ -108,16 +149,49 @@ document.getElementById('search').addEventListener('input',function(){
   render(this.value.toLowerCase());
 });
 document.getElementById('sendBtn').onclick=function(){
-  var codes=Object.keys(cart);
+  var ids=Object.keys(cart);
   var name=document.getElementById('custName').value.trim();
-  var lines=['JAVA GLASS - ORDER YA VIFAA',''];
-  codes.forEach(function(c,i){
-    lines.push((i+1)+'. '+c+' x '+cart[c]);
+  var ref='JG-'+ids.map(function(id){
+    return id.replace(/-/g,'.')+'x'+cart[id];
+  }).join('_');
+  var lines=['Habari JAVA GLASS, nahitaji vifaa vifuatavyo:',''];
+  ids.forEach(function(id){
+    var it=ITEMS.find(function(x){return x.id===id;});
+    lines.push('- '+it.name+' ('+it.spec+') x '+cart[id]);
   });
-  if(name)lines.push('','Jina: '+name);
-  var url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(lines.join('\n'));
-  window.open(url,'_blank');
+  lines.push('','Order Ref: '+ref);
+  if(name)lines.push('Jina: '+name);
+  window.open('https://wa.me/'+WHATSAPP+'?text='+
+    encodeURIComponent(lines.join('\n')),'_blank');
 };
+
+/* ===== SEHEMU YAKO: fungua na ?admin=1 mwisho wa link ===== */
+if(location.search.indexOf('admin=1')!==-1){
+  if(prompt('Ingiza PIN yako:')===ADMIN_PIN){
+    document.getElementById('adminBox').style.display='block';
+  }
+}
+function decodeRef(){
+  var txt=document.getElementById('refInput').value.trim();
+  var m=txt.match(/JG-([0-9._x]+)/);
+  var out=document.getElementById('adminResult');
+  if(!m){out.innerHTML='Ref haikueleweka';return;}
+  var total=0, rows='';
+  m[1].split('_').forEach(function(part){
+    var p=part.split('x');
+    var id=p[0].replace(/\./g,'-'), qty=parseInt(p[1])||0;
+    var it=ITEMS.find(function(x){return x.id===id;});
+    if(!it)return;
+    var amt=it.price*qty; total+=amt;
+    rows+='<tr><td>'+id+'</td><td>'+it.name+'<br><small>'+it.spec+
+      '</small></td><td>'+qty+'</td><td>'+money(it.price)+
+      '</td><td>'+money(amt)+'</td></tr>';
+  });
+  out.innerHTML='<table><tr><th>CODE</th><th>KIFAA</th><th>QTY</th>'+
+    '<th>BEI YA JUU</th><th>AMOUNT</th></tr>'+rows+
+    '<tr><td colspan="4"><b>TOTAL</b></td><td><b>'+money(total)+
+    ' TZS</b></td></tr></table>';
+}
 render('');
 </script>
 </body>
