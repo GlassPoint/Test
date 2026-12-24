@@ -12,7 +12,8 @@ h1{font-size:22px;text-align:center}
 #search{width:100%;padding:13px;border-radius:10px;border:none;font-size:15px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#0b2942;border:1px solid #2b6388;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:120px;object-fit:contain;display:block;background:#fff}
+.pic{height:100px;background:linear-gradient(135deg,#e8f2fb,#b9d4ea);
+display:flex;align-items:center;justify-content:center;font-size:52px}
 .info{padding:10px}
 .name{font-weight:800;font-size:13px;min-height:32px}
 .spec{color:#9bb8cf;font-size:11px;margin:2px 0 8px}
@@ -32,137 +33,193 @@ h1{font-size:22px;text-align:center}
 <div class="sub">Chagua vifaa unavyohitaji, kisha tuma order yako WhatsApp</div>
 <input id="search" placeholder="🔎 Tafuta kifaa...">
 <div class="grid" id="grid"></div>
-
 <div id="cartBar">
   <div id="cartList">Hujachagua kifaa chochote bado</div>
   <input id="custName" placeholder="Jina lako">
   <button id="sendBtn" disabled>📲 TUMA ORDER WHATSAPP</button>
 </div>
-
 <script>
-var WHATSAPP = "255789520753";
-var OWNER_EMAIL = "khaledswalehe255@gmail.com";
+var WHATSAPP="255789520753";
+var OWNER_EMAIL="khaledswalehe255@gmail.com";
 
-var ITEMS = [
- {id:"20115",   name:"Stainless Steel Glass Clip Spider", spec:"Z-090A",        price:6500},
- {id:"22001",   name:"Rubber Strip",        spec:"10MM",          price:5900},
- {id:"22002",   name:"Rubber Strip Magnetic",spec:"10MM",         price:18000},
- {id:"22003-1", name:"Securing Clip",       spec:"304 Silver",    price:8000},
- {id:"22003-2", name:"Securing Clip",       spec:"304 Matt Black",price:10000},
- {id:"22004-1", name:"Securing Clip",       spec:"304 B.L",       price:8000},
- {id:"22004-2", name:"Securing Clip",       spec:"304 Matt Black",price:10000},
- {id:"22005-1", name:"Bathroom Clip",       spec:"304 Silver",    price:25000},
- {id:"22005-2", name:"Bathroom Clip",       spec:"304 Matt Black",price:30000},
- {id:"22006-1", name:"Bathroom Clip",       spec:"304 Silver",    price:30000},
- {id:"22006-2", name:"Bathroom Clip",       spec:"304 Matt Black",price:30000},
- {id:"22007",   name:"Small Hanging Wheel", spec:"Z-7508B",       price:18000},
- {id:"22008-1", name:"Door Handle",         spec:"30x60 B.L",     price:18000},
- {id:"22008-2", name:"Door Handle",         spec:"30x60 Matt Black",price:24000},
- {id:"22009-1", name:"Door Handle",         spec:"32x600(400) B.L",price:30000},
- {id:"22009-2", name:"Door Handle",         spec:"32x600(400) Matt Black",price:35000},
- {id:"22010-1", name:"Door Handle",         spec:"32x800(600) B.L",price:40000},
- {id:"22010-2", name:"Door Handle",         spec:"32x800(600) Matt Black",price:45000},
- {id:"22011-1", name:"Bathroom Door Handle",spec:"304 Silver",    price:30000},
- {id:"22011-2", name:"Bathroom Door Handle",spec:"304 Matt Black",price:35000},
- {id:"22012",   name:"Floor Spring",        spec:"304 Silver",    price:100000},
- {id:"22013",   name:"Floor Spring",        spec:"304 Silver",    price:120000},
- {id:"22014-1", name:"Door Clamp (Bottom)", spec:"304 Silver",    price:18000},
- {id:"22014-2", name:"Door Clamp (Bottom)", spec:"304 Matt Black",price:25000},
- {id:"22015-1", name:"Door Clamp (Top)",    spec:"304 Silver",    price:20000},
- {id:"22015-2", name:"Door Clamp (Top)",    spec:"304 Matt Black",price:25000},
- {id:"22016-1", name:"Door Clamp (Curved)", spec:"304 Silver",    price:30000},
- {id:"22016-2", name:"Door Clamp (Curved)", spec:"304 Matt Black",price:35000},
- {id:"22017-1", name:"Door Lock",           spec:"304 Silver",    price:30000},
- {id:"22017-2", name:"Door Lock",           spec:"304 Matt Black",price:35000},
- {id:"22018-1", name:"Door Lock",           spec:"304 Silver",    price:30000},
- {id:"22018-2", name:"Door Lock",           spec:"Matt Black",    price:35000},
- {id:"22019",   name:"Three Words Hinge",   spec:"Plastic",       price:5000}
+/* [code, jina, spec, bei ya juu] - code mteja haioni */
+var RAW=[
+["Z-090A","Glass Clip Spider","Stainless Steel",6500],
+["Z-2009","Rubber Strip","10MM",5900],
+["Z-2011","Rubber Strip Magnetic","10MM",18000],
+["Z-3002","Securing Clip","304 Silver",8000],
+["Z-3002","Securing Clip","304 Matt Black",10000],
+["Z-3007","Securing Clip","304 B.L",8000],
+["Z-3007","Securing Clip","304 Matt Black",10000],
+["Z-001","Bathroom Clip","304 Silver",25000],
+["Z-001","Bathroom Clip","304 Matt Black",30000],
+["Z-003","Bathroom Clip","304 Silver",30000],
+["Z-003","Bathroom Clip","304 Matt Black",30000],
+["Z-7508B","Small Hanging Wheel","",18000],
+["Z-6412","Door Handle","30x60 B.L",18000],
+["Z-6412","Door Handle","30x60 Matt Black",24000],
+["Z-9363","Door Handle","32x600(400) B.L",30000],
+["Z-9363","Door Handle","32x600(400) Matt Black",35000],
+["Z-9363","Door Handle","32x800(600) B.L",40000],
+["Z-9363","Door Handle","32x800(600) Matt Black",45000],
+["Z-9405","Bathroom Door Handle","304 Silver",30000],
+["Z-9405","Bathroom Door Handle","304 Matt Black",35000],
+["Z-220C","Floor Spring","304 Silver",100000],
+["Z-222","Floor Spring","304 Silver",120000],
+["Z-010","Door Clamp (Bottom)","304 Silver",18000],
+["Z-010","Door Clamp (Bottom)","304 Matt Black",25000],
+["Z-020","Door Clamp (Top)","304 Silver",20000],
+["Z-020","Door Clamp (Top)","304 Matt Black",25000],
+["Z-040","Door Clamp (Curved)","304 Silver",30000],
+["Z-040","Door Clamp (Curved)","304 Matt Black",35000],
+["D-131A","Door Lock","304 Silver",35000],
+["D-131A","Door Lock","304 Matt Black",30000],
+["Z-050","Door Lock","304 Silver",30000],
+["Z-050","Door Lock","304 Matt Black",35000],
+["HINGE-3W","Three Words Hinge","Plastic",5000],
+["Z-820","Floor Spring","",150000],
+["Z-030B","Wall Clamp","304 B.L",30000],
+["Z-030B","Wall Clamp","304 Matt Black",35000],
+["Z-9363","Door Handle","32x1200(800) B.L",65000],
+["Z-9363","Door Handle","32x1200(800) Matt Black",70000],
+["D-131B","Door Lock","304 Silver",30000],
+["D-131B","Door Lock","304 Matt Black",40000],
+["Z-4003","Top Shaft (Pivot)","25x100 B.L",10000],
+["Z-4003","Top Shaft (Pivot)","25x100 Matt Black",12000],
+["Z-125","Automatic Door Accessories","Set",2950000],
+["Z-090B","Glass Clamp","",10000],
+["Z-007","Bathroom Clip","304 Silver",35000],
+["Z-007","Bathroom Clip","304 Matt Black",40000],
+["Z-9363","Door Handle","25x450(300)",30000],
+["Z-5012","Glass Hanging Wheel","",60000],
+["Z-050FK","Door Lock (Floor)","304 B.L",20000],
+["Z-050FK","Door Lock (Floor)","304 Matt Black",25000],
+["Z-9363","Door Handle","32x600 (450)",30000],
+["Z-9363","Door Handle","25x300",25000],
+["Z-3191","Wall Bracket","",18000],
+["ZSG-H01","Swimming Pool Clip","Silver",53100],
+["ZSG-H01","Swimming Pool Clip","Grey",53000],
+["ZSG-H01","Swimming Pool Clip","Matt Black",53000],
+["ZSG-H02","Swimming Pool Clip","Gold",53000],
+["ZSG-H02","Swimming Pool Clip","B.L",53000],
+["Z-9467","Handle","Wooden",60000],
+["Z-9280","Handle","Red/Gold",80000],
+["Z-9350","Handle","1200",100000],
+["Z-9378","Handle","Adjustable",59000],
+["Z-9363","Door Handle","32x450(300) B.L",28000],
+["Z-9363","Door Handle","32x450(300) Matt Black",35000],
+["Z-9363","Door Handle","32x300(200) B.L",25000],
+["Z-9363","Door Handle","32x300(200) Matt Black",30000],
+["Z-3181","Glass Clamp","",15000],
+["ZXJ-D","Glass Clamp (Sliding Door)","Box",400000],
+["ZXJ-B","Glass Clamp (Sliding Door)","Set",250000],
+["ZXJ-A","Glass Clamp (Sliding Door)","Set",200000],
+["Z-3195-G","Handrail Nails","304 B.L",20000],
+["Z-3195-G","Handrail Nails","304 Matt Black",28000],
+["Z-2006","Magnetic Strip","",6000],
+["Z-1006","Glass Clamp (Four Claw)","",125000],
+["TZ42YX","Door Channel","Silver",23600],
+["TZ42YZ","Door Channel","Silver",47200],
+["TZ4201","Sliding Door Frame","",150000],
+["U1912A","U Channel","Silver",47200],
+["TZ42YX-WHITE","Door Channel","White",23600],
+["TZ42YZ-WHITE","Door Channel","White",47200],
+["TZ42YX-BLACK","Door Channel","Black",22000],
+["TZ42YZ-BLACK","Door Channel","Black",43000],
+["Z-3118","Pipe Connector","19# B.L",10000],
+["Z-3118","Pipe Connector","19# Matt Black",12000],
+["BXGG-19","Pipe","19x3000 B.L",35000],
+["BXGG-19","Pipe","19x3000 Matt Black",40000],
+["BXGG-25","Pipe","25x3000 B.L",150000],
+["BXGG-10","Pipe","10x30x3000 B.L",100000],
+["ZSG-0104","Glass Clamp (Hanging)","19# B.L",20000],
+["ZSG-0104","Glass Clamp (Hanging)","19# Matt Black",24000],
+["Z-3003","Glass Clamp (Curved)","304 B.L",12000],
+["Z-3003","Glass Clamp (Curved)","304 Matt Black",20000],
+["Z-3127","Pipe Bracket","25# B.L",18000],
+["Z-3127","Pipe Bracket","25# Matt Black",24000]
 ];
-ITEMS.forEach(function(it){ it.img = "images/" + it.id + ".jpg"; });
-
-var cart = {};
+var ITEMS=RAW.map(function(r,i){
+  return {key:i,code:r[0],name:r[1],spec:r[2],price:r[3]};
+});
+function icon(name){
+  name=name.toLowerCase();
+  if(name.indexOf('lock')!==-1)return '🔐';
+  if(name.indexOf('handle')!==-1)return '🚪';
+  if(name.indexOf('spring')!==-1)return '🌀';
+  if(name.indexOf('wheel')!==-1)return '🎡';
+  if(name.indexOf('pipe')!==-1)return '🛠️';
+  if(name.indexOf('channel')!==-1||name.indexOf('frame')!==-1)return '📏';
+  if(name.indexOf('strip')!==-1)return '🧲';
+  if(name.indexOf('pool')!==-1)return '🏊';
+  if(name.indexOf('automatic')!==-1)return '🤖';
+  if(name.indexOf('hinge')!==-1)return '🔩';
+  return '🪟';
+}
+var cart={};
 function money(n){return n.toLocaleString('en-US');}
-
 function render(filter){
-  var grid=document.getElementById('grid');
-  grid.innerHTML='';
+  var grid=document.getElementById('grid');grid.innerHTML='';
   ITEMS.filter(function(it){
-    return !filter || (it.name+' '+it.spec).toLowerCase().indexOf(filter)!==-1;
+    return !filter||(it.name+' '+it.spec).toLowerCase().indexOf(filter)!==-1;
   }).forEach(function(it){
-    var q=cart[it.id]||0;
-    var card=document.createElement('div');
-    card.className='card';
-    card.innerHTML=
-      '<img src="'+it.img+'" onerror="this.onerror=null;this.src=\''+
-        'https://placehold.co/400x300/0B5ED7/fff?text='+
-        encodeURIComponent(it.name)+'\'">'+
-      '<div class="info">'+
-        '<div class="name">'+it.name+'</div>'+
-        '<div class="spec">'+it.spec+'</div>'+
-        (q===0
-          ? '<button class="add" onclick="changeQty(\''+it.id+'\',1)">+ ONGEZA</button>'
-          : '<div class="qty">'+
-              '<button onclick="changeQty(\''+it.id+'\',-1)">−</button>'+
-              '<span>'+q+'</span>'+
-              '<button onclick="changeQty(\''+it.id+'\',1)">+</button>'+
-            '</div>')+
+    var q=cart[it.key]||0;
+    var card=document.createElement('div');card.className='card';
+    card.innerHTML='<div class="pic">'+icon(it.name)+'</div>'+
+      '<div class="info"><div class="name">'+it.name+'</div>'+
+      '<div class="spec">'+(it.spec||'&nbsp;')+'</div>'+
+      (q===0
+        ?'<button class="add" onclick="changeQty('+it.key+',1)">+ ONGEZA</button>'
+        :'<div class="qty"><button onclick="changeQty('+it.key+',-1)">−</button>'+
+         '<span>'+q+'</span>'+
+         '<button onclick="changeQty('+it.key+',1)">+</button></div>')+
       '</div>';
     grid.appendChild(card);
   });
   renderCart();
 }
-function changeQty(id,delta){
-  cart[id]=(cart[id]||0)+delta;
-  if(cart[id]<=0)delete cart[id];
+function changeQty(key,delta){
+  cart[key]=(cart[key]||0)+delta;
+  if(cart[key]<=0)delete cart[key];
   render(document.getElementById('search').value.toLowerCase());
 }
 function renderCart(){
-  var ids=Object.keys(cart);
+  var keys=Object.keys(cart);
   var box=document.getElementById('cartList');
   var btn=document.getElementById('sendBtn');
-  if(!ids.length){
-    box.textContent='Hujachagua kifaa chochote bado';
-    btn.disabled=true; return;
-  }
-  box.innerHTML='<b>Umechagua:</b><br>'+ids.map(function(id){
-    var it=ITEMS.find(function(x){return x.id===id;});
-    return '• '+it.name+' ('+it.spec+') x '+cart[id];
+  if(!keys.length){box.textContent='Hujachagua kifaa chochote bado';btn.disabled=true;return;}
+  box.innerHTML='<b>Umechagua:</b><br>'+keys.map(function(k){
+    var it=ITEMS[k];
+    return '• '+it.name+(it.spec?' ('+it.spec+')':'')+' x '+cart[k];
   }).join('<br>');
   btn.disabled=false;
 }
 document.getElementById('search').addEventListener('input',function(){
   render(this.value.toLowerCase());
 });
-
 document.getElementById('sendBtn').onclick=function(){
-  var ids=Object.keys(cart);
+  var keys=Object.keys(cart);
   var name=document.getElementById('custName').value.trim();
-
-  /* 1) KIMYA KIMYA KWAKO: code + bei + total kwa email */
+  /* KWAKO TU kwa email: code + bei + total */
   var total=0;
-  var ownerLines=ids.map(function(id){
-    var it=ITEMS.find(function(x){return x.id===id;});
-    var amt=it.price*cart[id]; total+=amt;
-    return id+' | '+it.name+' ('+it.spec+') | x'+cart[id]+
-           ' | '+money(it.price)+' | '+money(amt);
+  var owner=keys.map(function(k){
+    var it=ITEMS[k],amt=it.price*cart[k];total+=amt;
+    return it.code+(it.spec?' ('+it.spec+')':'')+
+      ' x '+cart[k]+' @ '+money(it.price)+' = '+money(amt);
   });
-  ownerLines.push('TOTAL: '+money(total)+' TZS');
-  if(name)ownerLines.push('Mteja: '+name);
-
+  owner.push('TOTAL: '+money(total)+' TZS');
+  if(name)owner.push('Mteja: '+name);
   fetch('https://formsubmit.co/ajax/'+OWNER_EMAIL,{
     method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({
-      _subject:'JAVA GLASS ORDER - '+(name||'Mteja'),
-      order:ownerLines.join('\n')
-    })
+    body:JSON.stringify({_subject:'JAVA GLASS ORDER - '+(name||'Mteja'),
+      order:owner.join('\n')})
   }).catch(function(){});
-
-  /* 2) WHATSAPP: majina tu, hakuna code wala bei */
+  /* WhatsApp: majina tu */
   var lines=['Habari JAVA GLASS, nahitaji vifaa vifuatavyo:',''];
-  ids.forEach(function(id){
-    var it=ITEMS.find(function(x){return x.id===id;});
-    lines.push('- '+it.name+' ('+it.spec+') x '+cart[id]);
+  keys.forEach(function(k){
+    var it=ITEMS[k];
+    lines.push('- '+it.name+(it.spec?' ('+it.spec+')':'')+' x '+cart[k]);
   });
   if(name)lines.push('','Jina: '+name);
   setTimeout(function(){
