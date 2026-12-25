@@ -161,43 +161,41 @@ sel.map(x=>x.name+" ("+x.code+") × "+qty[x.id]).join("\n")+
 location.href="https://wa.me/255789520753?text="+encodeURIComponent(msg)}
 $("search").oninput=render;render();
 </script><script>
-/* ===== WAPOKEAJI WA ORDER ===== */
+/* ===== CHAGUA MPOKEAJI ===== */
 (function(){
-var panel=document.createElement('div');
-panel.className='panel';
-panel.innerHTML='<h2>WAPOKEAJI WA ORDER</h2>'+
-'<label>Jina</label><input id="rcName" placeholder="Khaled TH">'+
-'<label>Namba WhatsApp</label><input id="rcPhone" placeholder="2557XXXXXXXX">'+
-'<label>Link ya picha yake</label><input id="rcPhoto" placeholder="https://...">'+
-'<label>Link ya catalogue ya mteja</label><input id="rcLink" placeholder="https://.../catalogue.html">'+
-'<br><button onclick="addReceiver()">+ ADD MPOKEAJI</button> '+
-'<button class="orange" onclick="copyCustomerLink()">COPY LINK YA MTEJA</button>'+
-'<div id="rcList"></div><p id="rcMsg"></p>';
-document.querySelector('main').prepend(panel);
-function get(){try{return JSON.parse(localStorage.getItem('JG_RECEIVERS')||'[]')}catch(e){return[]}}
-function set(v){localStorage.setItem('JG_RECEIVERS',JSON.stringify(v));show()}
-function show(){document.getElementById('rcList').innerHTML=get().map(function(r,i){
-return '<p><img src="'+r.photo+'" style="width:45px;height:45px;border-radius:50%;object-fit:cover;vertical-align:middle" onerror="this.remove()"> '+
-'<b>'+r.name+'</b> '+r.phone+
-' <button class="secondary" onclick="delReceiver('+i+')">Futa</button></p>'}).join('')||'<p>Hakuna mpokeaji bado</p>'}
-window.addReceiver=function(){
-var name=document.getElementById('rcName').value.trim();
-var phone=document.getElementById('rcPhone').value.replace(/\D/g,'');
-var photo=document.getElementById('rcPhoto').value.trim();
-if(!name||!phone){alert('Jaza jina na namba');return}
-var list=get();list.push({name:name,phone:phone,photo:photo});set(list);
-document.getElementById('rcName').value='';document.getElementById('rcPhone').value='';
-document.getElementById('rcPhoto').value='';};
-window.delReceiver=function(i){var list=get();list.splice(i,1);set(list)};
-window.copyCustomerLink=function(){
-var base=document.getElementById('rcLink').value.trim();
-if(!base){alert('Weka link ya catalogue kwanza');return}
-localStorage.setItem('JG_CATALOGUE_LINK',base);
-var data=btoa(unescape(encodeURIComponent(JSON.stringify(get()))));
-var link=base+(base.indexOf('?')>-1?'&':'?')+'sellers='+encodeURIComponent(data);
-navigator.clipboard.writeText(link).then(function(){
-document.getElementById('rcMsg').textContent='Link imecopy: '+link;});};
-document.getElementById('rcLink').value=localStorage.getItem('JG_CATALOGUE_LINK')||'';
-show();
+var sellers=[];
+try{sellers=JSON.parse(decodeURIComponent(escape(atob(
+new URLSearchParams(location.search).get('sellers')||''))))}catch(e){}
+var box=document.createElement('div');
+box.style.cssText='background:#fff;border-radius:16px;padding:14px;margin-bottom:14px';
+box.innerHTML='<b>Tuma order kwa nani?</b><div id="sellerList" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"></div>';
+document.querySelector('main').prepend(box);
+window.selectedSeller=null;
+var list=document.getElementById('sellerList');
+if(!sellers.length)list.innerHTML='<small>Hakuna mpokeaji, tumia link uliyopewa na JAVA GLASS</small>';
+sellers.forEach(function(s,i){
+var b=document.createElement('button');
+b.style.cssText='border:3px solid #dce5ef;background:#fff;border-radius:14px;padding:10px;text-align:center;min-width:105px';
+b.innerHTML='<img src="'+s.photo+'" style="width:62px;height:62px;border-radius:50%;object-fit:cover" onerror="this.outerHTML=\'<div style=font-size:42px>👤</div>\'"><br><b>'+s.name+'</b>';
+b.onclick=function(){window.selectedSeller=s;
+list.querySelectorAll('button').forEach(function(x){x.style.borderColor='#dce5ef'});
+b.style.borderColor='#20c5e8';};
+list.appendChild(b);});
+var oldSend=window.sendOrder;
+window.sendOrder=function(){
+if(sellers.length&&!window.selectedSeller){
+document.getElementById('message').textContent='Chagua kwanza unamtumia nani, mfano Khaled TH';
+cart.close();window.scrollTo({top:0,behavior:'smooth'});return}
+var sel=items.filter(function(x){return qty[x.id]>0});
+var name=document.getElementById('customer').value.trim();
+var phone=document.getElementById('phone').value.trim();
+if(!sel.length||!name||!phone){
+document.getElementById('message').textContent='Chagua kifaa, jaza jina na simu';return}
+var msg='JAVA GLASS ORDER\nCustomer: '+name+'\nPhone: '+phone+'\n\n'+
+sel.map(function(x){return x.name+' ('+x.code+') × '+qty[x.id]}).join('\n')+
+'\n\nNotes: '+document.getElementById('notes').value+
+'\nORDER-ID: '+sel.map(function(x){return x.id+':'+qty[x.id]}).join(',');
+var to=window.selectedSeller?window.selectedSeller.phone:'255789520753';
+location.href='https://wa.me/'+to+'?text='+encodeURIComponent(msg);};
 })();
 </script></body></html>
