@@ -1,144 +1,203 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JAVA GLASS | Accessories</title>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAVA GLASS Accessories</title>
 <style>
-*{box-sizing:border-box}
-:root{--navy:#06152e;--blue:#1455a0;--cyan:#20c5e8;--bg:#f1f5fa;--ink:#10243a}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{background:linear-gradient(125deg,#06152e,#0b3860,#1455a0);color:white;padding:28px 18px}
-.brand{font-size:29px;font-weight:900;letter-spacing:2px}
-.sub{font-size:11px;letter-spacing:3px;color:#8deaff;margin-top:5px}
-h1{font-size:27px;margin:24px 0 8px}
-header p{color:#d4eaff;margin:0;font-size:14px}
-main{max-width:1100px;margin:auto;padding:16px 12px 105px}
-input,select,button,textarea{font:inherit}
-input,select,textarea{padding:12px;border:1px solid #ccd8e4;border-radius:12px;background:white;color:var(--ink);width:100%}
-button{border:0;cursor:pointer;font-weight:700}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.filters input{flex:1;min-width:140px}
-.filters select{width:auto;max-width:100%}
-#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
-.product{background:white;border-radius:19px;overflow:hidden;border:1px solid #dce5ef;box-shadow:0 5px 18px #0b294212}
-.art{height:145px;display:flex;align-items:center;justify-content:center;position:relative}
-.art svg{width:88%;height:88%;filter:drop-shadow(0 6px 4px #0002)}
-.silver{background:linear-gradient(135deg,#dce7f1,#f8fbff);--metal:#aebdca;--light:#f9fcff;--dark:#536779}
-.black{background:linear-gradient(135deg,#bfcbd9,#edf1f6);--metal:#303841;--light:#69737f;--dark:#101820}
-.gold{background:linear-gradient(135deg,#f6e8c7,#fff8e8);--metal:#c49a46;--light:#ffe3a0;--dark:#77531c}
-.tag{position:absolute;left:9px;top:9px;font-size:10px;background:#ffffffdf;border-radius:20px;padding:5px 8px}
-.info{padding:12px}
-.name{font-size:16px;font-weight:800;min-height:38px}
-.variant{font-size:12px;color:#607287;margin:6px 0 12px}
-.step{display:flex;align-items:center;justify-content:space-between;background:#eef4fa;border-radius:12px;padding:4px}
-.step button{width:36px;height:35px;border-radius:9px;background:#dce9f5;color:#0b3860;font-size:21px}
-.step button:last-child{background:#1455a0;color:white}
-footer{position:fixed;bottom:0;left:0;right:0;background:#06152e;color:white;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;z-index:3}
-footer button,.primary{background:#20c5e8;color:#06152e;padding:13px 18px;border-radius:12px}
-dialog{border:0;border-radius:20px;width:min(94%,460px);padding:20px;color:var(--ink);max-height:85vh;overflow:auto}
-dialog::backdrop{background:#06152e99}
-.line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #dce5ef}
-.close{background:#e8eef5;padding:10px 14px;border-radius:10px}
-small{color:#61748a}
-</style>
-</head>
-<body>
-<header>
-<div class="brand">JAVA GLASS</div>
-<div class="sub">PURE GLASS SOLUTIONS</div>
-<h1>Accessories Catalogue</h1>
-<p>Choose your glass fittings and send your order.</p>
-</header>
-<main>
-<div class="filters">
-<input id="search" placeholder="Search accessories...">
-<select id="category"><option value="">All categories</option></select>
-</div>
-<div id="products"></div>
-</main>
-<footer>
-<div><b id="count">0</b> items<br><small style="color:#b7d4ed">Your order</small></div>
-<button onclick="openCart()">View Order</button>
-</footer>
-<dialog id="cart">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h2>Order Details</h2>
-<button class="close" onclick="document.getElementById('cart').close()">Close</button>
-</div>
-<div id="cartLines"></div>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5fa}
+header{background:linear-gradient(125deg,#06152e,#1455a0);color:#fff;padding:24px 18px}
+.brand{font-size:28px;font-weight:900;letter-spacing:2px}.sub{color:#8deaff;font-size:11px;letter-spacing:3px}
+main{max-width:1100px;margin:auto;padding:14px 12px 100px}
+input,textarea,button{font:inherit}input,textarea{padding:12px;border:1px solid #ccd8e4;border-radius:12px;width:100%}
+#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;margin-top:14px}
+.product{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #dce5ef}
+.art{height:180px;background:linear-gradient(135deg,#dce7f1,#fff);display:flex;align-items:center;justify-content:center;position:relative;cursor:zoom-in;overflow:hidden;font-size:50px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.info{padding:12px}.name{font-weight:800;min-height:38px}.variant{font-size:12px;color:#607287;margin:6px 0 12px}
+.step{display:flex;justify-content:space-between;align-items:center;background:#eef4fa;border-radius:12px;padding:4px}
+.step button{width:38px;height:36px;border:0;border-radius:9px;background:#dce9f5;font-size:21px;font-weight:800}
+.step button:last-child{background:#1455a0;color:#fff}
+footer{position:fixed;bottom:0;left:0;right:0;background:#06152e;color:#fff;padding:13px 16px;display:flex;justify-content:space-between}
+footer button,.primary{background:#20c5e8;border:0;padding:13px 18px;border-radius:12px;font-weight:800}
+dialog{border:0;border-radius:20px;width:min(94%,480px)}dialog::backdrop{background:#06152e99}
+#bigPhoto{width:100%;max-height:70vh;object-fit:contain}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ddd}
+</style></head><body>
+<header><div class="brand">JAVA GLASS</div><div class="sub">PURE GLASS SOLUTIONS</div>
+<h1>Accessories Catalogue</h1></header>
+<main><input id="search" placeholder="Search accessories..."><div id="products"></div></main>
+<footer><div><b id="count">0</b> items</div><button onclick="openCart()">View Order</button></footer>
+<dialog id="photoBox"><h3 id="photoTitle"></h3><img id="bigPhoto">
+<p id="photoVariant"></p><button onclick="photoBox.close()">Close</button></dialog>
+<dialog id="cart"><h2>Order Details</h2><div id="cartLines"></div>
 <p><input id="customer" placeholder="Your full name"></p>
-<p><input id="phone" type="tel" placeholder="Phone number"></p>
-<p><textarea id="notes" rows="2" placeholder="Additional instructions (optional)"></textarea></p>
+<p><input id="phone" placeholder="Phone number"></p>
+<p><textarea id="notes" placeholder="Notes"></textarea></p>
 <button class="primary" style="width:100%" onclick="sendOrder()">Send to WhatsApp</button>
-<p id="message"></p>
-</dialog>
+<p id="message"></p><button onclick="cart.close()">Close</button></dialog>
 <script>
-const whatsappNumber="255789520753";
-// Public catalogue IDs are not company product codes.
-const items=[
-[1,"Bathroom Clip","Clips","Silver · 304","silver","clip"],
-[2,"Bathroom Clip","Clips","Matt Black · 304","black","clip"],
-[3,"Door Handle","Handles","Silver · 32×600","silver","handle"],
-[4,"Door Handle","Handles","Matt Black · 32×600","black","handle"],
-[5,"Floor Spring","Floor Springs","Silver","silver","spring"],
-[6,"Floor Spring","Floor Springs","Heavy duty · Silver","silver","spring"],
-[7,"Door Lock","Locks","Silver","silver","lock"],
-[8,"Door Lock","Locks","Matt Black","black","lock"],
-[9,"Glass Clamp","Clips","Silver","silver","clip"],
-[10,"Wall Clamp","Clips","Matt Black","black","clip"],
-[11,"Door Handle","Handles","Wood finish","gold","handle"],
-[12,"Glass Hanging Wheel","Sliding","Silver","silver","wheel"]
-];
-let qty={};
-const $=id=>document.getElementById(id);
-function drawing(type){
-const m='fill="var(--metal)" stroke="var(--dark)" stroke-width="2"';
-const l='fill="var(--light)"';
-const shapes={
-handle:`<rect x="57" y="12" width="20" height="90" rx="8" ${m}/><rect x="62" y="17" width="5" height="79" rx="3" ${l}/><rect x="76" y="23" width="31" height="12" rx="4" ${m}/><rect x="76" y="80" width="31" height="12" rx="4" ${m}/>`,
-clip:`<path d="M32 32 L90 17 L128 34 L70 51 Z" ${l}/><path d="M32 32 L70 51 L70 94 L32 73 Z" ${m}/><path d="M70 51 L128 34 L128 77 L70 94 Z" ${m}/><circle cx="99" cy="61" r="9" fill="var(--dark)"/><circle cx="99" cy="61" r="4" ${l}/>`,
-spring:`<path d="M18 54 L108 36 L143 55 L53 75 Z" ${l}/><path d="M18 54 L53 75 L53 93 L18 72 Z" ${m}/><path d="M53 75 L143 55 L143 73 L53 93 Z" ${m}/><rect x="88" y="22" width="18" height="22" ${m}/><ellipse cx="97" cy="22" rx="9" ry="5" ${l}/>`,
-lock:`<rect x="35" y="29" width="90" height="60" rx="8" ${m}/><rect x="42" y="35" width="76" height="8" rx="3" ${l}/><circle cx="80" cy="61" r="14" ${l}/><path d="M80 53v17" stroke="var(--dark)" stroke-width="5"/>`,
-wheel:`<circle cx="80" cy="62" r="37" ${m}/><circle cx="80" cy="62" r="25" ${l}/><circle cx="80" cy="62" r="10" ${m}/><rect x="71" y="12" width="18" height="20" rx="3" ${m}/>`
-};
-return `<svg viewBox="0 0 160 115" aria-hidden="true">${shapes[type]||shapes.clip}</svg>`;
-}
-function render(){
-const q=$("search").value.toLowerCase(),cat=$("category").value;
-$("products").innerHTML=items.filter(x=>(!cat||x[2]===cat)&&(x[1]+" "+x[3]).toLowerCase().includes(q)).map(x=>`
-<div class="product">
-<div class="art ${x[4]}"><span class="tag">${x[2]}</span>${drawing(x[5])}</div>
-<div class="info"><div class="name">${x[1]}</div>
-<div class="variant">${x[3]}</div>
-<div class="step"><button onclick="change(${x[0]},-1)">−</button><b>${qty[x[0]]||0}</b><button onclick="change(${x[0]},1)">+</button></div>
-</div></div>`).join("")||"No accessories found.";
-$("count").textContent=Object.values(qty).reduce((a,b)=>a+b,0);
-}
-function change(id,n){qty[id]=Math.max(0,Math.min(10000,(qty[id]||0)+n));render()}
-function openCart(){
-$("cartLines").innerHTML=items.filter(x=>qty[x[0]]>0).map(x=>`<div class="line"><span>${x[1]}<br><small>${x[3]}</small></span><b>× ${qty[x[0]]}</b></div>`).join("")||"Your order is empty.";
-$("message").textContent="";
-$("cart").showModal();
-}
-function sendOrder(){
-const selected=items.filter(x=>qty[x[0]]>0);
-if(!selected.length){$("message").textContent="Select at least one item.";return}
-const clean=s=>s.replace(/[\r\n|]/g," ").trim();
-const name=clean($("customer").value),phone=clean($("phone").value);
-if(!name||!phone){$("message").textContent="Enter your name and phone.";return}
-const lines=selected.map(x=>`${x[1]} (${x[3]}) × ${qty[x[0]]}`);
-const token=selected.map(x=>`${x[0]}:${qty[x[0]]}`).join(",");
-const total=selected.reduce((s,x)=>s+qty[x[0]],0);
-const msg=`JAVA GLASS ORDER\nCustomer: ${name}\nPhone: ${phone}\n\n${lines.join("\n")}\n\nTotal items: ${total}\nNotes: ${clean($("notes").value)}\nORDER-ID: ${token}`;
-window.location.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(msg);
-$("message").textContent="Confirm Send in WhatsApp.";
-}
-[...new Set(items.map(x=>x[2]))].forEach(c=>$("category").add(new Option(c,c)));
-$("search").oninput=render;
-$("category").onchange=render;
-render();
-</script>
-</body>
-</html>
+const NAMES={A:"Glass Clip Spider",B:"Rubber Strip",C:"Rubber Strip Magnetic",
+D:"Securing Clip",E:"Bathroom Clip",F:"Small Hanging Wheel",G:"Door Handle",
+H:"Floor Spring",I:"Door Clamp",J:"Door Lock",K:"Three Words Hinge",
+L:"Wall Clamp",M:"Top Shaft Pivot",N:"Automatic Door Accessories",
+O:"Glass Clamp",P:"Glass Hanging Wheel",Q:"Wall Bracket",
+R:"Swimming Pool Clip",S:"Handle",T:"Glass Clamp Sliding Door",
+U:"Handrail Nails",V:"Magnetic Strip",W:"Glass Clamp Four Claw",
+X:"Door Channel Combo XY+YZ",Y:"Sliding Door Frame",Z:"U Channel",
+a:"Pipe Connector",b:"Pipe",c:"Pipe Bracket"};
+const DATA=`A|Z-090A|6500
+B|Z-2009 10MM|5000
+C|Z-2011 10MM|15000
+D|Z-3002 304|5000
+D|Z-3002 BLACK|8000
+D|Z-3007 304|5000
+D|Z-3007 BLACK|8000
+E|Z-001 304|20000
+E|Z-001 BLACK|25000
+E|Z-003 304|20000
+E|Z-003 BLACK|25000
+F|Z-7508B|15000
+G|Z-6412 30*60|15000
+G|Z-6412 30*60 BLACK|20000
+G|Z-9363 32*600(400)|25000
+G|Z-9363 32*600(400) BLACK|30000
+G|Z-9363 32*800(600)|35000
+G|Z-9363 32*800(600) BLACK|40000
+G|Z-9405 304|25000
+G|Z-9405 BLACK|30000
+H|Z-220C|80000
+H|Z-222|100000
+I|Z-010 304|15000
+I|Z-010 BLACK|20000
+I|Z-020 304|15000
+I|Z-020 BLACK|20000
+I|Z-040 304|25000
+I|Z-040 BLACK|30000
+J|D-131A 304|30000
+J|D-131A BLACK|30000
+J|Z-050 304|25000
+J|Z-050 BLACK|30000
+K|PLASTIC|5000
+H|Z-820|120000
+L|Z-030B 304|25000
+L|Z-030B BLACK|30000
+G|Z-9363 32*1200(800)|60000
+G|Z-9363 32*1200(800) BLACK|65000
+J|D-131B 304|30000
+J|D-131B BLACK|35000
+M|Z-4003 25*100|8000
+M|Z-4003 25*100 BLACK|10000
+N|Z-125|2500000
+O|Z-090B|8000
+E|Z-007 304|30000
+E|Z-007 BLACK|35000
+G|Z-9363 25*450(300)|25000
+P|Z-5012|50000
+J|Z-050FK 304|15000
+J|Z-050FK BLACK|20000
+G|Z-9363 32*600(450)|25000
+G|Z-9363 25*300|20000
+Q|Z-3191|15000
+R|ZSG-H01 SILVER|45000
+R|ZSG-H01 GREY|45000
+R|ZSG-H01 BLACK|50000
+R|ZSG-H02 GOLD|45000
+R|ZSG-H02 304|45000
+S|Z-9467 WOODEN|50000
+S|Z-9280 RED/GOLD|70000
+S|Z-9350 32*1200|90000
+S|Z-9378 ADJUSTABLE|50000
+G|Z-9363 32*450(300)|25000
+G|Z-9363 32*450(300) BLACK|30000
+G|Z-9363 32*300(200)|20000
+G|Z-9363 32*300(200) BLACK|25000
+O|Z-3181|10000
+T|ZXJ-D|380000
+T|ZXJ-B|200000
+T|ZXJ-A|150000
+U|Z-3195-G 304|15000
+U|Z-3195-G BLACK|25000
+V|Z-2006|5000
+W|Z-1006|110000
+X|TZ42YX+TZ42YZ SILVER|65000
+Y|TZ4201|130000
+Z|U1912A SILVER|40000
+X|TZ42YX+TZ42YZ WHITE|65000
+X|TZ42YX+TZ42YZ BLACK|65000
+a|Z-3118 19#|8000
+a|Z-3118 19# BLACK|10000
+b|BXGG-19 19*3000|30000
+b|BXGG-19 19*3000 BLACK|35000
+b|BXGG-25 25*3000|120000
+b|BXGG-10 10*30*3000|80000
+O|ZSG-0104 19#|15000
+O|ZSG-0104 19# BLACK|20000
+O|Z-3003 304|10000
+O|Z-3003 BLACK|15000
+c|Z-3127 25#|15000
+c|Z-3127 25# BLACK|20000`;
+const items=DATA.split("\n").map((r,i)=>{const x=r.split("|");
+return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2]}});
+let qty={};const $=id=>document.getElementById(id);
+function render(){const q=$("search").value.toLowerCase();
+$("products").innerHTML=items.filter(x=>(x.name+" "+x.code).toLowerCase().includes(q))
+.map(x=>`<div class="product"><div class="art" onclick="openPhoto(${x.id})">⚙️
+<img src="images/item${x.id}.jpg" onerror="this.remove()"></div>
+<div class="info"><div class="name">${x.name}</div>
+<div class="variant">${x.code}</div><div class="step">
+<button onclick="change(${x.id},-1)">−</button><b>${qty[x.id]||0}</b>
+<button onclick="change(${x.id},1)">+</button></div></div></div>`).join("");
+$("count").textContent=Object.values(qty).reduce((a,b)=>a+b,0)}
+function openPhoto(id){const x=items[id-1];$("photoTitle").textContent=x.name;
+$("photoVariant").textContent=x.code;$("bigPhoto").src="images/item"+id+".jpg";photoBox.showModal()}
+function change(id,n){qty[id]=Math.max(0,(qty[id]||0)+n);render()}
+function openCart(){$("cartLines").innerHTML=items.filter(x=>qty[x.id]>0)
+.map(x=>`<div class="line"><span>${x.name}<br><small>${x.code}</small></span>
+<b>× ${qty[x.id]}</b></div>`).join("")||"Order is empty";cart.showModal()}
+function sendOrder(){const sel=items.filter(x=>qty[x.id]>0);
+const name=$("customer").value.trim(),phone=$("phone").value.trim();
+if(!sel.length||!name||!phone){$("message").textContent="Chagua kifaa, jaza jina na simu";return}
+const msg="JAVA GLASS ORDER\nCustomer: "+name+"\nPhone: "+phone+"\n\n"+
+sel.map(x=>x.name+" ("+x.code+") × "+qty[x.id]).join("\n")+
+"\n\nNotes: "+$("notes").value+"\nORDER-ID: "+sel.map(x=>x.id+":"+qty[x.id]).join(",");
+location.href="https://wa.me/255789520753?text="+encodeURIComponent(msg)}
+$("search").oninput=render;render();
+</script><script>
+/* ===== WAPOKEAJI WA ORDER ===== */
+(function(){
+var panel=document.createElement('div');
+panel.className='panel';
+panel.innerHTML='<h2>WAPOKEAJI WA ORDER</h2>'+
+'<label>Jina</label><input id="rcName" placeholder="Khaled TH">'+
+'<label>Namba WhatsApp</label><input id="rcPhone" placeholder="2557XXXXXXXX">'+
+'<label>Link ya picha yake</label><input id="rcPhoto" placeholder="https://...">'+
+'<label>Link ya catalogue ya mteja</label><input id="rcLink" placeholder="https://.../catalogue.html">'+
+'<br><button onclick="addReceiver()">+ ADD MPOKEAJI</button> '+
+'<button class="orange" onclick="copyCustomerLink()">COPY LINK YA MTEJA</button>'+
+'<div id="rcList"></div><p id="rcMsg"></p>';
+document.querySelector('main').prepend(panel);
+function get(){try{return JSON.parse(localStorage.getItem('JG_RECEIVERS')||'[]')}catch(e){return[]}}
+function set(v){localStorage.setItem('JG_RECEIVERS',JSON.stringify(v));show()}
+function show(){document.getElementById('rcList').innerHTML=get().map(function(r,i){
+return '<p><img src="'+r.photo+'" style="width:45px;height:45px;border-radius:50%;object-fit:cover;vertical-align:middle" onerror="this.remove()"> '+
+'<b>'+r.name+'</b> '+r.phone+
+' <button class="secondary" onclick="delReceiver('+i+')">Futa</button></p>'}).join('')||'<p>Hakuna mpokeaji bado</p>'}
+window.addReceiver=function(){
+var name=document.getElementById('rcName').value.trim();
+var phone=document.getElementById('rcPhone').value.replace(/\D/g,'');
+var photo=document.getElementById('rcPhoto').value.trim();
+if(!name||!phone){alert('Jaza jina na namba');return}
+var list=get();list.push({name:name,phone:phone,photo:photo});set(list);
+document.getElementById('rcName').value='';document.getElementById('rcPhone').value='';
+document.getElementById('rcPhoto').value='';};
+window.delReceiver=function(i){var list=get();list.splice(i,1);set(list)};
+window.copyCustomerLink=function(){
+var base=document.getElementById('rcLink').value.trim();
+if(!base){alert('Weka link ya catalogue kwanza');return}
+localStorage.setItem('JG_CATALOGUE_LINK',base);
+var data=btoa(unescape(encodeURIComponent(JSON.stringify(get()))));
+var link=base+(base.indexOf('?')>-1?'&':'?')+'sellers='+encodeURIComponent(data);
+navigator.clipboard.writeText(link).then(function(){
+document.getElementById('rcMsg').textContent='Link imecopy: '+link;});};
+document.getElementById('rcLink').value=localStorage.getItem('JG_CATALOGUE_LINK')||'';
+show();
+})();
+</script></body></html>
