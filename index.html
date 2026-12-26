@@ -1,52 +1,108 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JAVA GLASS Accessories</title>
+<title>JAVA GLASS Admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f7f7f7;color:#222}
-header{background:#fff;padding:18px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
-.brand{font-size:26px;font-weight:900;color:#06152e}.brand span{color:#ff6a00}
-.sub{font-size:11px;letter-spacing:3px;color:#888}
-main{max-width:1100px;margin:auto;padding:14px 12px 100px}
-input,textarea,button{font:inherit}input,textarea{padding:12px;border:1px solid #ddd;border-radius:24px;width:100%;background:#fff}
-#sellers{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
-#sellerList{display:flex;gap:12px;overflow-x:auto;padding-top:10px}
-.seller{border:2px solid #eee;background:#fff;border-radius:14px;padding:10px;min-width:100px}
-.seller img{width:60px;height:60px;border-radius:50%;object-fit:cover}
-#products{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
-@media(min-width:760px){#products{grid-template-columns:1fr 1fr}}
-.product{background:#fff;border-radius:16px;overflow:hidden;display:flex;min-height:180px}
-.art{width:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;position:relative;cursor:zoom-in;overflow:hidden;font-size:46px}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.info{width:50%;padding:14px;display:flex;flex-direction:column;justify-content:center}
-.name{font-weight:800;font-size:17px}.variant{font-size:13px;color:#777;margin:8px 0 14px}
-.step{display:flex;gap:6px}.step button{width:42px;height:44px;border:0;border-radius:10px;background:#f0f0f0;font-size:22px;font-weight:800}
-.step button:last-child{background:#ff6a00;color:#fff}
-.step input{text-align:center;font-weight:900;border-radius:10px;padding:10px 4px}
-#more{width:100%;padding:14px;border:0;border-radius:24px;background:#fff;font-weight:800;margin-top:14px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#06152e;color:#fff;padding:13px 16px;display:flex;justify-content:space-between}
-footer button,.primary{background:#ff6a00;color:#fff;border:0;padding:13px 18px;border-radius:24px;font-weight:800}
-dialog{border:0;border-radius:20px;width:min(94%,480px)}dialog::backdrop{background:#0008}
-#bigPhoto{width:100%;max-height:70vh;object-fit:contain}
-.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
-</style></head><body>
-<header><div class="brand">JAVA <span>GLASS</span></div>
-<div class="sub">PURE GLASS SOLUTIONS</div></header>
-<main>
-<div id="sellers"><b>Tuma order kwa nani?</b><div id="sellerList"></div></div>
-<input id="search" placeholder="Tafuta kifaa...">
-<div id="products"></div>
-<button id="more" onclick="showMore()">ONYESHA ZAIDI</button></main>
-<footer><div><b id="count">0</b> items</div>
-<button onclick="openCart()">View Order</button></footer>
-<dialog id="photoBox"><h3 id="photoTitle"></h3><img id="bigPhoto">
-<p id="photoVariant"></p><button onclick="photoBox.close()">Close</button></dialog>
-<dialog id="cart"><h2>Order Details</h2><div id="cartLines"></div>
-<p><input id="customer" placeholder="Your full name"></p>
-<p><input id="phone" placeholder="Phone number"></p>
-<p><textarea id="notes" placeholder="Notes"></textarea></p>
-<button class="primary" style="width:100%" onclick="sendOrder()">Send to WhatsApp</button>
-<p id="message"></p><button onclick="cart.close()">Close</button></dialog>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f4f6}
+header{background:linear-gradient(120deg,#06152e,#0d2c52);color:#fff;padding:20px 16px}
+header h1{margin:0}.orangeText{color:#ff6a00}
+main{max-width:1000px;margin:auto;padding:14px}
+.panel{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 6px #0001}
+.add{border:3px solid #ff6a00}
+textarea,input,select{font:inherit;width:100%;padding:11px;border:1px solid #ddd;border-radius:10px}
+textarea{min-height:100px}label{font-size:12px;font-weight:700;display:block;margin:9px 0 5px}
+button{border:0;border-radius:11px;padding:12px 15px;background:#1455a0;color:#fff;font-weight:800}
+.orange{background:#ff6a00}.secondary{background:#eee;color:#222}
+#rcList{display:flex;gap:12px;overflow-x:auto;padding:12px 0}
+.rc{min-width:110px;text-align:center}.rc img{width:62px;height:62px;border-radius:50%;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 5px;border-bottom:1px solid #eee;text-align:left}
+td input{min-width:65px;padding:7px}.scroll{overflow-x:auto}
+.total{display:flex;justify-content:space-between;padding:8px 0}
+.grand{font-size:19px;font-weight:900;color:#1455a0}
+#status,#edMsg,#sortMsg{font-weight:800;color:#1455a0;margin-top:9px}
+#app{display:none}
+#edPhotoPreview{width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-top:10px;display:none}
+.sortBtns{display:flex;gap:8px;margin:10px 0}.sortBtns button{flex:1}
+.sortBtns button.on{background:#06152e;color:#fff;outline:3px solid #ff6a00}
+.sortRow{display:flex;align-items:center;gap:10px;padding:9px;border-bottom:1px solid #eee;background:#fff}
+.sortRow img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#eee}
+.sortRow .grow{flex:1}.sortRow small{color:#888}
+.handle{font-size:26px;padding:14px 10px;cursor:grab;touch-action:none;color:#ff6a00;user-select:none;-webkit-user-select:none}
+.sortRow.target{outline:3px solid #ff6a00;border-radius:12px;background:#fff3e8}
+.sortRow.dragging{opacity:.45}
+.sortRow.marked{outline:3px solid #1455a0;border-radius:12px;background:#eaf2ff}
+.markBadge{display:none;background:#1455a0;color:#fff;border-radius:50%;width:28px;height:28px;align-items:center;justify-content:center;font-weight:900}
+.sortRow.marked .markBadge{display:flex}
+body.markMode .sortRow{cursor:pointer}body.markMode .handle{opacity:.25}
+#printArea{display:none}@media print{header,main{display:none}#printArea{display:block}}
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1f44">
+<link rel="icon" type="image/png" href="IMG-20261225-WA6212.png">
+<link rel="apple-touch-icon" href="IMG-20261225-WA6212.png"></head><body>
+<header><h1>JAVA <span class="orangeText">GLASS</span></h1><p>PRIVATE SALES DASHBOARD</p></header><main>
+<div class="panel" id="loginPanel"><h2>LOGIN ADMIN</h2>
+<label>Email</label><input id="loginEmail" type="email">
+<label>Password</label><input id="loginPass" type="password"><br>
+<button class="orange" onclick="login()">LOGIN</button><p id="loginMsg">Huja-login</p></div>
+<div id="app">
+<div class="panel"><p id="userMsg" style="font-weight:800;color:#1455a0"></p>
+<button class="secondary" onclick="firebase.auth().signOut()">LOGOUT</button></div>
+<div class="panel">
+<button class="orange" style="width:100%" onclick="toggleSort()">⇅ PANGA ACCESSORIES</button>
+<div id="sortWrap" style="display:none">
+<div class="sortBtns">
+<button id="dragModeBtn" class="on" onclick="setSortMode('drag')">☰ BURUTA</button>
+<button id="markModeBtn" class="secondary" onclick="setSortMode('mark')">✓ MARK</button>
+</div>
+<p><small id="sortHint">Shika ☰, buruta juu au chini bila kuacha. Page itajisogeza yenyewe mpaka ufikie unapotaka, ndiyo uache.</small></p>
+<div id="sortList"></div><p id="sortMsg"></p>
+</div></div>
+<div class="panel"><h2>EDIT VIFAA</h2>
+<button class="orange" onclick="seedProducts()">UPLOAD VIFAA VYOTE 90 FIREBASE</button>
+<label>Chagua kifaa</label><select id="edPick"></select>
+<label>Jina halisi</label><input id="edName"><label>Code</label><input id="edCode">
+<label>Bei Original</label><input id="edPrice" type="number">
+<label>Picha ya kifaa</label><input id="edPhotoFile" type="file" accept="image/*">
+<img id="edPhotoPreview"><br>
+<button onclick="saveProduct()">SAVE EDIT</button>
+<button class="orange" onclick="addProduct()">+ ADD KIPYA</button>
+<button class="secondary" onclick="deleteProduct()">FUTA</button><p id="edMsg"></p></div>
+<div class="panel"><h2>WAPOKEAJI WA ORDER</h2>
+<label>Jina</label><input id="rcName" placeholder="Khaled TH">
+<label>Namba WhatsApp</label><input id="rcPhone" placeholder="2557XXXXXXXX">
+<label>Upload picha yake</label><input id="rcPhotoFile" type="file" accept="image/*"><br>
+<button onclick="addReceiver()">+ ADD MPOKEAJI</button><div id="rcList"></div></div>
+<div class="panel"><h2>1. PASTE: ORIGINAL PRICE</h2><textarea id="raw"></textarea><br><br>
+<button onclick="loadOrder('original')">Load Original</button>
+<button class="secondary" onclick="clearOrder()">New Order</button></div>
+<div class="panel add"><h2>2. PASTE: ADDITIONAL PRICE</h2>
+<label>Additional kwa kila kifaa</label><input id="addPrice" type="number" value="0">
+<textarea id="rawAdd" style="margin-top:10px"></textarea><br><br>
+<button class="orange" onclick="loadOrder('additional')">Load Additional</button><div id="status"></div></div>
+<div class="panel"><h2>Proforma Details</h2>
+<label>Customer</label><input id="cust"><label>Phone</label><input id="tel">
+<label>Invoice</label><input id="inv"><label>Seller</label><input id="seller">
+<label>Date</label><input id="date" type="date"></div>
+<div class="panel"><h2>Order Items</h2><div class="scroll"><table>
+<thead><tr><th>Code / Item</th><th>Qty</th><th>Original</th><th>Additional</th><th>Unit</th><th>Total</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<label>Add manually</label><select id="pick"></select><br><br>
+<button onclick="addItem()">Add Item</button></div>
+<div class="panel"><h2>Pricing</h2>
+<div class="total"><span>Subtotal</span><b id="sub">0</b></div>
+<label>Discount</label><input id="discount" type="number" value="0" oninput="totals()">
+<label>VAT %</label><input id="vat" type="number" value="0" oninput="totals()">
+<div class="total"><span>VAT</span><b id="vatAmount">0</b></div>
+<div class="total grand"><span>Grand Total</span><span id="final">0</span></div>
+<button onclick="printInvoice()">Print / PDF</button>
+<button class="secondary" onclick="saveOrder()">Save</button></div>
+<div class="panel"><h2>Saved Orders</h2><div id="history"></div></div>
+</div></main><div id="printArea"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+firebase.initializeApp({apiKey:"AIzaSyB4LwsoDZULSzUqS36mzvKaiCnkQnFLJww",authDomain:"java-glass.firebaseapp.com",projectId:"java-glass",storageBucket:"java-glass.firebasestorage.app",messagingSenderId:"761162310426",appId:"1:761162310426:web:fab63fbd69854c633a02a3"});
+const db=firebase.firestore();
 const NAMES={A:"Glass Clip Spider",B:"Rubber Strip",C:"Rubber Strip Magnetic",D:"Securing Clip",E:"Bathroom Clip",F:"Small Hanging Wheel",G:"Door Handle",H:"Floor Spring",I:"Door Clamp",J:"Door Lock",K:"Three Words Hinge",L:"Wall Clamp",M:"Top Shaft Pivot",N:"Automatic Door Accessories",O:"Glass Clamp",P:"Glass Hanging Wheel",Q:"Wall Bracket",R:"Swimming Pool Clip",S:"Handle",T:"Glass Clamp Sliding Door",U:"Handrail Nails",V:"Magnetic Strip",W:"Glass Clamp Four Claw",X:"Door Channel Combo XY+YZ",Y:"Sliding Door Frame",Z:"U Channel",a:"Pipe Connector",b:"Pipe",c:"Pipe Bracket"};
 const DATA=`A|Z-090A|6500
 B|Z-2009 10MM|5000
@@ -139,51 +195,86 @@ O|Z-3003 304|10000
 O|Z-3003 BLACK|15000
 c|Z-3127 25#|15000
 c|Z-3127 25# BLACK|20000`;
-let items=DATA.split("\n").map((r,i)=>{const x=r.split("|");
-return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2]}});
-try{const saved=JSON.parse(localStorage.getItem("JG_PRODUCTS")||"null");
-if(saved&&saved.length)items=saved.map((x,i)=>({id:i+1,name:x.name,code:x.code,price:+x.price}))}catch(e){}
-const fileName=c=>"images/"+c.replace(/[^A-Za-z0-9]+/g,"-")+".jpg";
-let qty={},limit=20,selectedSeller=null,sellers=[];
-try{sellers=JSON.parse(localStorage.getItem("JG_RECEIVERS")||"[]")}catch(e){}
-const $=id=>document.getElementById(id);
-$("sellerList").innerHTML=sellers.length?"":"<small>Hakuna mpokeaji bado</small>";
-sellers.forEach(s=>{const b=document.createElement("button");b.className="seller";
-b.innerHTML=`<img src="${s.photo}" onerror="this.outerHTML='👤'"><br><b>${s.name}</b>`;
-b.onclick=()=>{selectedSeller=s;document.querySelectorAll(".seller")
-.forEach(x=>x.style.borderColor="#eee");b.style.borderColor="#ff6a00"};
-$("sellerList").appendChild(b)});
-function filtered(){const q=$("search").value.toLowerCase();
-return items.filter(x=>(x.name+" "+x.code).toLowerCase().includes(q))}
-function render(){const list=filtered();
-$("products").innerHTML=list.slice(0,limit).map(x=>
-`<div class="product"><div class="art" onclick="openPhoto(${x.id})">⚙️
-<img loading="lazy" decoding="async" src="${fileName(x.code)}" onerror="this.remove()"></div>
-<div class="info"><div class="name">${x.name}</div>
-<div class="variant">${x.code}</div><div class="step">
-<button onclick="change(${x.id},-1)">−</button>
-<input type="number" min="0" value="${qty[x.id]||0}" onchange="setQty(${x.id},this.value)">
-<button onclick="change(${x.id},1)">+</button></div></div></div>`).join("");
-$("more").style.display=list.length>limit?"block":"none";
-$("count").textContent=Object.values(qty).reduce((a,b)=>a+b,0)}
-function showMore(){limit+=20;render()}
-function setQty(id,v){qty[id]=Math.max(0,Math.min(10000,+v||0));render()}
-function change(id,n){qty[id]=Math.max(0,(qty[id]||0)+n);render()}
-function openPhoto(id){const x=items[id-1];$("photoTitle").textContent=x.name;
-$("photoVariant").textContent=x.code;$("bigPhoto").src=fileName(x.code);photoBox.showModal()}
-function openCart(){$("cartLines").innerHTML=items.filter(x=>qty[x.id]>0)
-.map(x=>`<div class="line"><span>${x.name}<br><small>${x.code}</small></span>
-<b>× ${qty[x.id]}</b></div>`).join("")||"Order is empty";cart.showModal()}
-function sendOrder(){
-if(sellers.length&&!selectedSeller){$("message").textContent="Chagua mpokeaji kwanza";
-cart.close();scrollTo({top:0,behavior:"smooth"});return}
-const sel=items.filter(x=>qty[x.id]>0);
-const name=$("customer").value.trim(),phone=$("phone").value.trim();
-if(!sel.length||!name||!phone){$("message").textContent="Chagua kifaa, jaza jina na simu";return}
-const msg="JAVA GLASS ORDER\nCustomer: "+name+"\nPhone: "+phone+"\n\n"+
-sel.map(x=>x.name+" ("+x.code+") × "+qty[x.id]).join("\n")+
-"\n\nNotes: "+$("notes").value+"\nORDER-ID: "+sel.map(x=>x.id+":"+qty[x.id]).join(",");
-location.href="https://wa.me/"+(selectedSeller?selectedSeller.phone:"255789520753")+
-"?text="+encodeURIComponent(msg)}
-$("search").oninput=()=>{limit=20;render()};render();
+let catalog=DATA.split("\n").map((r,i)=>{const x=r.split("|");return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2],photoUrl:"",sortOrder:i+1}});
+const $=id=>document.getElementById(id),money=n=>Math.round(n).toLocaleString();
+let lines=[],mode="original",justLoggedIn=false,sortMode="drag",markedId=null;
+const unit=l=>l.base+l.add;
+const sortedCat=()=>[...catalog].sort((a,b)=>(a.sortOrder??a.id)-(b.sortOrder??b.id)||a.id-b.id);
+function compressPhoto(file,size){return new Promise(resolve=>{const img=new Image();img.onload=()=>{const s=Math.min(1,size/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",0.72))};img.src=URL.createObjectURL(file)})}
+firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE).then(()=>firebase.auth().signOut()).catch(()=>{});
+function login(){justLoggedIn=true;firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE).then(()=>firebase.auth().signInWithEmailAndPassword($("loginEmail").value,$("loginPass").value)).catch(e=>{justLoggedIn=false;$("loginMsg").textContent=e.message})}
+firebase.auth().onAuthStateChanged(u=>{const ok=!!u&&justLoggedIn;$("app").style.display=ok?"block":"none";$("loginPanel").style.display=ok?"none":"block";$("loginMsg").textContent=ok?"Ume-login":"Huja-login";if(ok)$("userMsg").textContent="Ume-login: "+u.email});
+function toggleSort(){const w=$("sortWrap");w.style.display=w.style.display==="none"?"block":"none";if(w.style.display==="block")renderSort()}
+function setSortMode(m){sortMode=m;markedId=null;document.body.classList.toggle("markMode",m==="mark");
+$("dragModeBtn").className=m==="drag"?"on":"secondary";$("markModeBtn").className=m==="mark"?"on":"secondary";
+$("sortHint").textContent=m==="mark"?"Bonyeza kifaa cha kwanza kiwe marked, tembea mpaka cha pili ukibonyeze. Vitabadilishana nafasi.":"Shika ☰, buruta juu au chini bila kuacha. Page itajisogeza yenyewe mpaka ufikie unapotaka, ndiyo uache.";
+$("sortMsg").textContent="";renderSort()}
+function renderSort(){$("sortList").innerHTML=sortedCat().map((x,i)=>
+`<div class="sortRow ${x.id===markedId?"marked":""}" data-id="${x.id}" onclick="markTap(${x.id})"><b>${i+1}</b>
+<img src="${x.photoUrl||""}" onerror="this.style.visibility='hidden'">
+<div class="grow"><b>${x.name}</b><br><small>${x.code}</small></div>
+<span class="markBadge">✓</span>
+<div class="handle" onpointerdown="startDrag(event,${x.id})">☰</div></div>`).join("")}
+async function markTap(id){if(sortMode!=="mark")return;
+if(markedId===null){markedId=id;renderSort();$("sortMsg").textContent="Kime-marked ✓ Sasa bonyeza kifaa cha pili";return}
+if(markedId===id){markedId=null;renderSort();$("sortMsg").textContent="Mark imeondolewa";return}
+const first=markedId;markedId=null;await swapItems(first,id)}
+let dragId=null,dragTarget=null,dragY=0,dragX=0,scrollTimer=null;
+function updateDragTarget(){
+document.querySelectorAll(".sortRow.target").forEach(r=>r.classList.remove("target"));
+const el=document.elementFromPoint(dragX,dragY),t=el?el.closest(".sortRow"):null;
+dragTarget=t&&+t.dataset.id!==dragId?+t.dataset.id:null;
+if(dragTarget)t.classList.add("target")}
+function autoScrollStep(){
+const edge=110;let speed=0;
+if(dragY<edge)speed=-Math.ceil((edge-dragY)/4);
+else if(dragY>innerHeight-edge)speed=Math.ceil((dragY-(innerHeight-edge))/4);
+if(speed)scrollBy(0,speed);
+updateDragTarget()}
+function startDrag(e,id){if(sortMode!=="drag")return;
+e.preventDefault();e.stopPropagation();dragId=id;dragTarget=null;dragX=e.clientX;dragY=e.clientY;
+document.querySelector(`.sortRow[data-id="${id}"]`).classList.add("dragging");
+scrollTimer=setInterval(autoScrollStep,16);
+const move=ev=>{dragX=ev.clientX;dragY=ev.clientY;updateDragTarget()};
+const up=async()=>{document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+clearInterval(scrollTimer);scrollTimer=null;
+if(dragTarget)await swapItems(dragId,dragTarget);else renderSort();
+dragId=null;dragTarget=null};
+document.addEventListener("pointermove",move,{passive:false});
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)}
+async function swapItems(idA,idB){const list=sortedCat();
+list.forEach((x,i)=>{if(x.sortOrder==null)x.sortOrder=i+1});
+const a=list.find(x=>x.id===idA),b=list.find(x=>x.id===idB),t=a.sortOrder;
+a.sortOrder=b.sortOrder;b.sortOrder=t;renderSort();$("sortMsg").textContent="Inasave mpangilio...";
+try{const batch=db.batch();[a,b].forEach(x=>batch.set(db.collection("catalogueProducts").doc(String(x.id)),{sortOrder:x.sortOrder},{merge:true}));
+await batch.commit();$("sortMsg").textContent="Vimebadilishana nafasi, kwa mteja vimebadilika ✅"}
+catch(e){$("sortMsg").textContent="Imeshindwa: "+e.message}}
+function refreshSelects(){["pick","edPick"].forEach(id=>{const s=$(id),v=s.value;s.innerHTML="";sortedCat().forEach(x=>s.add(new Option(x.code+" — "+x.name,x.id)));if(v)s.value=v});fillEditor();renderSort()}
+function fillEditor(){const x=catalog.find(v=>v.id==$("edPick").value);if(!x)return;$("edName").value=x.name;$("edCode").value=x.code;$("edPrice").value=x.price;$("edPhotoFile").value="";const img=$("edPhotoPreview");if(x.photoUrl){img.src=x.photoUrl;img.style.display="block"}else{img.removeAttribute("src");img.style.display="none"}}
+$("edPick").onchange=fillEditor;
+$("edPhotoFile").onchange=()=>{const f=$("edPhotoFile").files[0];if(f){$("edPhotoPreview").src=URL.createObjectURL(f);$("edPhotoPreview").style.display="block"}};
+db.collection("catalogueProducts").onSnapshot(snap=>{if(!snap.empty){catalog=snap.docs.map(d=>{const p=d.data();return{...p,id:+p.id||+d.id}});refreshSelects()}});
+db.collection("catalogueReceivers").onSnapshot(snap=>{$("rcList").innerHTML=snap.docs.map(d=>{const r=d.data();return`<div class="rc"><img src="${r.photoUrl||""}" onerror="this.outerHTML='👤'"><br><b>${r.name}</b><br><small>${r.phone}</small><br><button class="secondary" onclick="delReceiver('${d.id}')">Futa</button></div>`}).join("")});
+async function seedProducts(){if(!firebase.auth().currentUser){alert("Login kwanza");return}$("edMsg").textContent="Inaupload vifaa...";const batch=db.batch();sortedCat().forEach((x,i)=>batch.set(db.collection("catalogueProducts").doc(String(x.id)),{...x,sortOrder:x.sortOrder??i+1},{merge:true}));await batch.commit();$("edMsg").textContent="Vifaa 90 vimeupload Firebase ✅"}
+async function saveProduct(){const id=+$("edPick").value,old=catalog.find(x=>x.id===id),f=$("edPhotoFile").files[0];$("edMsg").textContent="Inasave...";try{const photoUrl=f?await compressPhoto(f,600):(old.photoUrl||"");await db.collection("catalogueProducts").doc(String(id)).set({id,name:$("edName").value.trim(),code:$("edCode").value.trim(),price:+$("edPrice").value||0,photoUrl,sortOrder:old.sortOrder??id});$("edMsg").textContent="Imesave Firebase ✅"}catch(e){$("edMsg").textContent="Imeshindwa: "+e.message}}
+async function addProduct(){const id=Math.max(...catalog.map(x=>x.id))+1,f=$("edPhotoFile").files[0],photoUrl=f?await compressPhoto(f,600):"";await db.collection("catalogueProducts").doc(String(id)).set({id,name:$("edName").value.trim()||"Kifaa Kipya",code:$("edCode").value.trim()||"Z-NEW",price:+$("edPrice").value||0,photoUrl,sortOrder:Math.max(...catalog.map(x=>x.sortOrder??x.id))+1});$("edMsg").textContent="Kifaa kipya kimeongezwa ✅"}
+async function deleteProduct(){if(!confirm("Futa kifaa hiki?"))return;await db.collection("catalogueProducts").doc($("edPick").value).delete();$("edMsg").textContent="Kimefutwa"}
+async function addReceiver(){const name=$("rcName").value.trim(),phone=$("rcPhone").value.replace(/\D/g,""),f=$("rcPhotoFile").files[0];if(!name||!phone){alert("Jaza jina na namba");return}try{const photoUrl=f?await compressPhoto(f,300):"";await db.collection("catalogueReceivers").doc(phone).set({name,phone,photoUrl});alert("Mpokeaji ameongezwa ✅")}catch(e){alert("Imeshindwa: "+e.message)}}
+async function delReceiver(id){await db.collection("catalogueReceivers").doc(id).delete()}
+function initInv(){const d=new Date(),p=n=>String(n).padStart(2,"0");$("date").value=d.toISOString().slice(0,10);$("inv").value=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-KH1"}
+function loadOrder(m){mode=m;const raw=m==="additional"?$("rawAdd").value:$("raw").value,add=m==="additional"?Math.max(0,+$("addPrice").value||0):0,match=raw.match(/ORDER-ID:\s*([0-9:,]+)/);
+if(!match){$("status").textContent="ORDER-ID haipo";return}
+lines=match[1].split(",").map(v=>{const[id,q]=v.split(":").map(Number),x=catalog.find(v=>v.id===id);return{id,q,base:x.price,add}});
+$("cust").value=(raw.match(/^Customer:\s*(.*)$/m)||[])[1]||"";$("tel").value=(raw.match(/^Phone:\s*(.*)$/m)||[])[1]||"";
+render();$("status").textContent=m==="additional"?"ADDITIONAL +"+money(add)+" kila kifaa":"ORIGINAL PRICE"}
+function render(){$("rows").innerHTML=lines.map((l,i)=>{const x=catalog.find(v=>v.id===l.id);
+return`<tr><td><b>${x.code}</b><br>${x.name}</td><td><input type="number" value="${l.q}" oninput="edit(${i},'q',this.value)"></td><td><input type="number" value="${l.base}" oninput="edit(${i},'base',this.value)"></td><td><input type="number" value="${l.add}" oninput="edit(${i},'add',this.value)"></td><td id="unit${i}"><b>${money(unit(l))}</b></td><td id="line${i}">${money(l.q*unit(l))}</td><td><button class="secondary" onclick="lines.splice(${i},1);render()">×</button></td></tr>`}).join("");totals()}
+function edit(i,k,v){lines[i][k]=Math.max(k==="q"?1:0,+v||0);$("unit"+i).innerHTML="<b>"+money(unit(lines[i]))+"</b>";$("line"+i).textContent=money(lines[i].q*unit(lines[i]));totals()}
+function addItem(){const id=+$("pick").value,x=catalog.find(v=>v.id===id);lines.push({id,q:1,base:x.price,add:mode==="additional"?Math.max(0,+$("addPrice").value||0):0});render()}
+function totals(){const sub=lines.reduce((s,l)=>s+l.q*unit(l),0),dis=Math.min(sub,Math.max(0,+$("discount").value||0)),vat=Math.round((sub-dis)*(+$("vat").value||0)/100);$("sub").textContent=money(sub);$("vatAmount").textContent=money(vat);$("final").textContent=money(sub-dis+vat);return{grand:sub-dis+vat}}
+function clearOrder(){lines=[];$("raw").value="";$("rawAdd").value="";render()}
+function saveOrder(){const h=JSON.parse(localStorage.getItem("jgOrders")||"[]");h.unshift({inv:$("inv").value,cust:$("cust").value,total:totals().grand});localStorage.setItem("jgOrders",JSON.stringify(h));historyList()}
+function historyList(){const h=JSON.parse(localStorage.getItem("jgOrders")||"[]");$("history").innerHTML=h.map(r=>`<p><b>${r.inv}</b> ${r.cust} - TZS ${money(r.total)}</p>`).join("")||"Hakuna"}
+function printInvoice(){const t=totals();$("printArea").innerHTML=`<h1>JAVA GLASS</h1><h2>PROFORMA INVOICE</h2><p>No: ${$("inv").value}<br>Date: ${$("date").value}<br>Customer: ${$("cust").value}<br>Phone: ${$("tel").value}</p><table><tr><th>Code</th><th>Description</th><th>Qty</th><th>Unit</th><th>Total</th></tr>${lines.map(l=>{const x=catalog.find(v=>v.id===l.id);return`<tr><td>${x.code}</td><td>${x.name}</td><td>${l.q}</td><td>${money(unit(l))}</td><td>${money(l.q*unit(l))}</td></tr>`}).join("")}</table><h2 style="text-align:right">Grand Total: TZS ${money(t.grand)}</h2><p>Prepared by: ${$("seller").value}</p>`;window.print()}
+refreshSelects();initInv();render();historyList();
 </script></body></html>
