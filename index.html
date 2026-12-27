@@ -10303,5 +10303,55 @@ setInterval(function(){
     }
   });
 }, 500);
+</script><script>
+/* ===== FIX 23: KIBOKSI KIBONYEZEKE CHENYEWE TU,
+   CURRENCY ILIYOPO IONEKANE IMEganda ===== */
+(function(){
+var st=document.createElement('style');
+st.textContent=
+
+ /* Overwrite existing: mstari mfupi, siyo upana wote */
+ 'label:has(> #overwriteRemark){'+
+   'display:inline-flex!important;'+
+   'align-items:center;gap:7px;'+
+   'width:auto!important;'+
+   'padding:4px 2px;cursor:default}'+
+ '#overwriteRemark{'+
+   'width:19px!important;height:19px!important;'+
+   'flex:none;margin:0;cursor:pointer}'+
+
+ /* Glass Only na Accessory Only vivyo hivyo */
+ '#glassOnlyMode,#accessoryOnlyMode{'+
+   'width:20px!important;height:20px!important;flex:none}'+
+
+ /* Currency iliyopo: imeganda, imefifia, ina tiki,
+    haibonyezeki. Nyingine inang'aa, ndiyo ya kubonyeza. */
+ 'body[data-cur="USD"] #btnToUSD,'+
+ 'body[data-cur="TZS"] #btnToTZS{'+
+   'opacity:.42!important;'+
+   'filter:grayscale(.55);'+
+   'outline:3px solid #16a34a!important;'+
+   'pointer-events:none;cursor:default}'+
+ 'body[data-cur="USD"] #btnToUSD::before,'+
+ 'body[data-cur="TZS"] #btnToTZS::before{'+
+   'content:"\\2713  INATUMIKA: "}'+
+ 'body[data-cur="USD"] #btnToTZS,'+
+ 'body[data-cur="TZS"] #btnToUSD{'+
+   'opacity:1!important;filter:none;'+
+   'outline:none!important;cursor:pointer}';
+document.head.appendChild(st);
+
+/* Hakikisha body inajua currency iliyopo */
+function paint(){
+  document.body.dataset.cur=
+    localStorage.getItem('JG_CURRENCY')||'TZS';
+}
+paint();
+document.addEventListener('click',function(e){
+  if(e.target.id==='btnToUSD'||e.target.id==='btnToTZS')
+    setTimeout(paint,150);
+},true);
+setInterval(paint,1000);
+})();
 </script></body>  
 </html>
