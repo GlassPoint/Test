@@ -1,233 +1,451 @@
-
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="sw">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="JAVA GLASS — premium architectural glass solutions in Tanzania">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JAVA GLASS | Pure Glass Solutions</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#061426;--blue:#0b2942;--electric:#232aeb;--cyan:#20c5e8;--ink:#122033;--muted:#6b7788;--paper:#f5f7fa;--white:#fff;--line:#e5eaf0;--shadow:0 18px 55px #071b3020}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
-a{text-decoration:none;color:inherit}
-button,input,select,textarea{font:inherit}
-.topbar{background:var(--navy);color:#b8c8d8;padding:9px 5.5%;font-size:12px;display:flex;justify-content:space-between;gap:12px}
-.nav{height:82px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;background:#ffffffed;backdrop-filter:blur(16px);position:sticky;top:0;z-index:20;border-bottom:1px solid #e8edf2}
-.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em;color:var(--navy)}
-.brand img{width:46px;height:46px;object-fit:contain}
-.brand small{display:block;color:#8190a1;font-size:9px;letter-spacing:.22em;margin-top:3px}
-.navlinks{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:650;color:#34445a}
-.navlinks a:hover{color:var(--electric)}
-.btn{border:0;border-radius:8px;padding:13px 19px;background:var(--electric);color:white;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.25s;box-shadow:0 8px 22px #232aeb2b}
-.btn:hover{transform:translateY(-3px);box-shadow:0 13px 28px #232aeb40}
-.btn.outline{background:transparent;border:1px solid #ffffff70;box-shadow:none}
-.btn.light{background:white;color:var(--navy);box-shadow:none}
-.hero{min-height:650px;display:flex;align-items:center;color:white;padding:90px 8%;position:relative;overflow:hidden;background:linear-gradient(90deg,#041323f5 0%,#061426d9 48%,#06142640 100%),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85') center/cover}
-.hero:after{content:'';position:absolute;width:470px;height:470px;border:1px solid #20c5e855;border-radius:50%;right:-100px;bottom:-220px;box-shadow:0 0 0 55px #20c5e80b,0 0 0 110px #20c5e807}
-.hero-content{max-width:720px;position:relative;z-index:1;animation:rise .9s ease both}
-.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);font-weight:800}
-.hero h1{font-size:clamp(42px,6.4vw,76px);line-height:1.04;letter-spacing:-.055em;margin:20px 0}
-.hero p{color:#c6d2df;line-height:1.8;font-size:16px;max-width:560px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.hero-note{margin-top:60px;color:#a8b8c8;font-size:11px;letter-spacing:.16em}
-.section{padding:92px 7%}
-.section.soft{background:var(--paper)}
-.section.dark{background:var(--navy);color:white}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}
-.section h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.04em;margin:12px 0}
-.section-head p,.muted{color:var(--muted);line-height:1.7;max-width:560px}
-.dark .section-head p{color:#9fb0c2}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 8px 30px #0b29420b;transition:.3s}
-.card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-.card img{width:100%;height:220px;object-fit:cover;background:#e8edf2}
-.card-body{padding:21px}
-.card h3{margin:0 0 9px;font-size:19px}
-.card p{font-size:13px;line-height:1.7;color:var(--muted)}
-.textlink{color:var(--electric);font-weight:800;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-42px;position:relative;z-index:2;padding:0 7%}
-.stat{background:white;padding:25px;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
-.stat strong{font-size:32px;color:var(--navy);display:block}
-.stat span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.split img{width:100%;height:430px;object-fit:cover;border-radius:16px}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
-.checks span{font-size:13px;font-weight:700}
-.checks span:before{content:'✓';color:var(--cyan);margin-right:9px}
-.project img{height:250px}
-.project .card-body{display:flex;justify-content:space-between;align-items:center}
-.project small{color:var(--muted)}
-.viewer{background:#eaf0f5;border-radius:16px;min-height:420px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.viewer model-viewer{width:100%;height:420px;background:radial-gradient(circle,#fff,#dce6ee)}
-.viewer-placeholder{padding:30px;text-align:center;color:#627387}
-.quote-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}
-.quote-info{background:linear-gradient(145deg,#0b2942,#061426);color:white;border-radius:16px;padding:32px}
-.quote-info p{color:#b9c8d8;line-height:1.8}
-.form{background:white;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11px;font-weight:800;color:#526176}
-.field input,.field select,.field textarea{border:1px solid #dce3eb;border-radius:8px;padding:13px;background:#fbfcfe;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--electric);box-shadow:0 0 0 3px #232aeb12}
-.field textarea{min-height:100px;resize:vertical}
-.footer{background:#030d19;color:#aab8c7;padding:55px 7% 25px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
-.footer h3{color:white}
-.footer a{display:block;margin:12px 0;font-size:13px}
-.footer-bottom{border-top:1px solid #ffffff1a;margin-top:35px;padding-top:20px;font-size:11px;display:flex;justify-content:space-between}
-.whatsapp{position:fixed;right:22px;bottom:22px;z-index:30;background:#18b96a;color:white;border-radius:50px;padding:15px 19px;font-weight:800;box-shadow:0 12px 30px #0003}
-.reveal{opacity:0;transform:translateY(22px);transition:.7s}
-.reveal.show{opacity:1;transform:none}
-.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;background:#071b2d;color:white;padding:13px 20px;border-radius:9px;z-index:50;transition:.3s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.mobile-menu{display:none}
-.lang{border:1px solid var(--line);border-radius:7px;padding:9px;background:white;color:var(--ink)}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-@media(max-width:850px){.navlinks{display:none}.mobile-menu{display:block}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.split,.quote-wrap{grid-template-columns:1fr}.hero{min-height:600px;padding:75px 7%}.section{padding:70px 6%}.footer-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.topbar{font-size:10px}.nav{height:70px;padding:0 5%}.hero{min-height:590px}.hero h1{font-size:45px}.grid{grid-template-columns:1fr}.stats{padding:0 5%;gap:9px}.stat{padding:17px}.stat strong{font-size:25px}.section-head{display:block}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-grid{grid-template-columns:1fr}.footer-bottom{display:block;line-height:2}.checks{grid-template-columns:1fr 1fr}}
+:root{--navy:#071522;--gold:#c49a56;--light:#f4f6f7;--muted:#7b8992}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#14232d;background:#fff}
+body.rtl{direction:rtl}
+a{text-decoration:none;color:inherit}img{width:100%;display:block;object-fit:cover}
+.hidden{display:none!important}
+.language-screen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#06121e,#102c3d 65%,#071522);display:flex;align-items:center;justify-content:center;padding:22px}
+.language-box{width:100%;max-width:520px;text-align:center;color:#fff}
+.brand-mark{width:76px;height:76px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:var(--gold);font-family:'Playfair Display';font-size:27px;font-weight:bold}
+.language-box h1{font-family:'Playfair Display';font-size:35px;letter-spacing:2px;margin-bottom:8px}
+.language-box .sub{color:#c3cbd1;font-size:13px;letter-spacing:3px;margin-bottom:35px}
+.language-box h2{font-size:19px;margin-bottom:8px}
+.language-box p{font-size:13px;color:#aebbc4;margin-bottom:22px}
+.language-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.language-option{border:1px solid #435663;background:#132c3b;color:#fff;padding:17px 12px;text-align:left;border-radius:7px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.language-option:hover{border-color:var(--gold);background:#1c3b4b}
+.language-option .flag{font-size:23px}
+.language-option strong{font-size:14px;display:block}
+.language-option small{font-size:11px;color:#aab8c1}
+.language-footer{margin-top:30px;font-size:10px;color:#80909a;letter-spacing:2px}
+header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 3px 20px #0001}
+.nav{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-symbol{width:44px;height:44px;background:var(--navy);color:var(--gold);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-size:19px}
+.logo strong{display:block;letter-spacing:2px;color:var(--navy);font-size:17px}
+.logo small{font-size:8px;letter-spacing:2px;color:var(--gold)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.lang-switch{border:1px solid #e5e9ec;background:#fff;padding:11px;font-size:11px;font-weight:bold;color:var(--navy);cursor:pointer}
+.order-btn{background:var(--navy);color:#fff;padding:12px 16px;font-size:11px;font-weight:800}
+.hero{min-height:520px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(4,16,27,.94),rgba(4,16,27,.45)),url('https://ak-d.tripcdn.com/images/0203l12000819rgup2F9F_R_960_660_R5_D.jpg') center/cover}
+.hero-content{padding:70px 8%;max-width:780px}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:4px;margin-bottom:16px}
+.hero h1{font-family:'Playfair Display';font-size:clamp(38px,6.5vw,66px);line-height:1.12;margin-bottom:16px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d4dce1;font-size:14px;line-height:1.9;margin-bottom:26px;max-width:540px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.hero-chips span{border:1px solid #c49a5688;color:#f0e2c8;padding:9px 13px;font-size:11px;font-weight:700;border-radius:30px;background:#07152266}
+.btn-gold{display:inline-block;background:var(--gold);color:var(--navy);padding:15px 22px;font-size:11px;font-weight:800}
+.section{padding:55px 0 45px}.section.light{background:var(--light)}
+.section.dark{background:var(--navy);color:#fff}
+.head{padding:0 7%;margin-bottom:24px}
+.head h2{font-family:'Playfair Display';font-size:clamp(27px,4vw,38px);color:var(--navy);margin-bottom:8px}
+.dark .head h2{color:#fff}
+.head p{color:var(--muted);font-size:13px;line-height:1.9;max-width:640px}
+.gold-line{width:52px;height:3px;background:var(--gold);margin:12px 0}
+.slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 7% 18px;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 78%;max-width:360px;scroll-snap-align:start;background:#fff;border:1px solid #e9edef;overflow:hidden}
+@media(min-width:760px){.slide{flex-basis:31%}}
+.slide img{height:230px}
+.slide-body{padding:18px}
+.slide-body span{color:#a77b39;font-size:10px;font-weight:800;letter-spacing:2px}
+.slide-body h3{font-family:'Playfair Display';color:var(--navy);font-size:21px;margin:7px 0}
+.slide-body p{font-size:12px;line-height:1.85;color:var(--muted)}
+.slide-body a{display:inline-block;margin-top:13px;color:#a77b39;font-size:10px;font-weight:800}
+.hint{padding:0 7%;font-size:11px;color:var(--muted)}
+.intro-wrap{padding:0 7%}
+.intro-card{background:linear-gradient(135deg,#071522,#123144);color:#fff;overflow:hidden;display:grid}
+@media(min-width:760px){.intro-card{grid-template-columns:1.05fr 1fr}}
+.intro-card img{height:100%;min-height:300px}
+.intro-text{padding:34px 30px}
+.intro-text h3{font-family:'Playfair Display';font-size:30px;line-height:1.25;margin-bottom:14px}
+.intro-text h3 span{color:var(--gold)}
+.intro-text p{font-size:13px;line-height:2;color:#c8d3da;margin-bottom:12px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.point{border-left:3px solid var(--gold);padding:5px 11px}
+.point strong{display:block;font-size:13px;color:#fff}
+.point small{font-size:11px;color:#aebbc4}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:12px}
+.category-videos{margin-top:10px}
+.video-label{padding:0 7%;margin-bottom:12px;color:#a77b39;font-size:11px;font-weight:800;letter-spacing:3px}
+.video-slide{flex:0 0 92%;max-width:640px;scroll-snap-align:start;background:#fff;border:1px solid #e9edef;overflow:hidden}
+@media(min-width:760px){.video-slide{flex-basis:56%}}
+.video-box{aspect-ratio:16/9;background:#000}
+.video-box video{width:100%;height:100%;display:block;object-fit:cover}
+.contact{padding:0 7%;display:grid;gap:18px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact-card{background:var(--navy);color:#fff;padding:30px}
+.contact-card h3{font-family:'Playfair Display';font-size:25px;margin-bottom:12px}
+.contact-card p{font-size:12px;color:#bdc8cf;line-height:1.9;margin-bottom:20px}
+.contact-item{display:flex;gap:13px;margin:16px 0;align-items:center}
+.contact-symbol{width:42px;height:42px;background:#f1eadf;color:#a77b39;display:flex;align-items:center;justify-content:center}
+.contact-item strong{display:block;font-size:12px;color:var(--navy)}
+.contact-item small{color:var(--muted);font-size:12px}
+footer{background:#040d15;color:#9caab3;padding:34px 7%;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;width:54px;height:54px;border-radius:50%;background:#20b968;color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 5px 25px #0003;z-index:500}
 </style>
 </head>
 <body>
-<div class="topbar"><span>✦ PREMIUM ARCHITECTURAL GLASS SOLUTIONS</span><span id="topContact">Dar es Salaam, Tanzania　|　+255 610 100 385</span></div>
-<nav class="nav">
-<a class="brand" href="#home"><img id="brandLogo" src="" alt="" style="display:none"><span id="brandText">JAVA GLASS<small>PURE GLASS SOLUTIONS</small></span></a>
-<div class="navlinks">
-<a href="#home" data-i="home">Home</a><a href="#about" data-i="about">About</a><a href="#products" data-i="products">Products</a><a href="#projects" data-i="projects">Projects</a><a href="#viewer">3D Showroom</a><a href="#contact">Contact</a>
-<select class="lang" id="language"><option value="en">EN</option><option value="sw">SW</option><option value="fr">FR</option><option value="ar">AR</option><option value="zh">中文</option></select>
-<a class="btn" href="#quote" data-i="quote">Request a Quote</a>
+
+<div class="language-screen" id="languageScreen">
+<div class="language-box">
+<div class="brand-mark">JG</div><h1>JAVA GLASS</h1>
+<div class="sub">PURE GLASS SOLUTIONS</div>
+<h2>Select Your Language</h2>
+<p>Please choose your preferred language to explore our company.</p>
+<div class="language-options">
+<button class="language-option" onclick="enterSite('en')"><span class="flag">🇬🇧</span><span><strong>English</strong><small>International</small></span></button>
+<button class="language-option" onclick="enterSite('sw')"><span class="flag">🇹🇿</span><span><strong>Kiswahili</strong><small>Tanzania</small></span></button>
+<button class="language-option" onclick="enterSite('fr')"><span class="flag">🇫🇷</span><span><strong>Français</strong><small>French</small></span></button>
+<button class="language-option" onclick="enterSite('ar')"><span class="flag">🇸🇦</span><span><strong>العربية</strong><small>Arabic</small></span></button>
+<button class="language-option" onclick="enterSite('zh')"><span class="flag">🇨🇳</span><span><strong>中文</strong><small>Chinese</small></span></button>
+<button class="language-option" onclick="enterSite('pt')"><span class="flag">🇵🇹</span><span><strong>Português</strong><small>Portuguese</small></span></button>
 </div>
-<button class="btn mobile-menu" onclick="document.getElementById('mobileLinks').hidden=!document.getElementById('mobileLinks').hidden">☰</button>
-</nav>
-<div id="mobileLinks" hidden style="position:sticky;top:70px;background:white;padding:18px;z-index:19"><a href="#about">About　</a><a href="#products">Products　</a><a href="#projects">Projects　</a><a href="#quote">Get Quote</a></div>
-<header class="hero" id="home"><div class="hero-content">
-<div class="eyebrow">PURE GLASS SOLUTIONS · TANZANIA</div>
-<h1>Transforming Spaces Through the Power of Glass.</h1>
-<p>We deliver refined glass solutions that bring light, elegance and modern functionality to residential, commercial and architectural spaces.</p>
-<div class="actions"><a class="btn" href="#products">Explore Solutions　↗</a><a class="btn outline" href="#quote">Request a Quote</a></div>
-<div class="hero-note">PRECISION　·　CRAFTSMANSHIP　·　EXCELLENCE</div>
-</div></header>
-<div class="stats">
-<div class="stat"><strong data-count="100">0+</strong><span>Design possibilities</span></div>
-<div class="stat"><strong data-count="250">0+</strong><span>Glass solutions</span></div>
-<div class="stat"><strong data-count="98">0%</strong><span>Customer focus</span></div>
-<div class="stat"><strong data-count="24">0/7</strong><span>Support</span></div>
+<div class="language-footer">JAVA GLASS · DAR ES SALAAM · TANZANIA</div>
 </div>
-<section class="section" id="about"><div class="split reveal">
-<div><div class="eyebrow">ABOUT JAVA GLASS</div><h2>Clarity in Every Detail. Excellence in Every Space.</h2>
-<p class="muted">JAVA GLASS delivers contemporary glass solutions with a focus on precision, quality and refined architectural design. From elegant interiors to functional commercial installations, we help transform ideas into beautiful spaces.</p>
-<div class="checks"><span>Quality craftsmanship</span><span>Modern solutions</span><span>Reliable service</span><span>Customer focused</span></div>
-<a class="btn" href="#quote">Discuss Your Project ↗</a></div>
-<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80" alt="Modern glass architecture">
+</div>
+
+<header><nav class="nav">
+<a href="#home" class="logo"><div class="logo-symbol">JG</div>
+<div><strong>JAVA GLASS</strong><small>PURE GLASS SOLUTIONS</small></div></a>
+<div class="nav-actions">
+<button class="lang-switch" onclick="showLanguages()">🌐 <span id="currentLang">SW</span></button>
+<a class="order-btn" data-i="order" href="https://wa.me/255789520753?text=Habari%20JAVA%20GLASS%2C%20nataka%20kuweka%20order.%20Vipimo%20vyangu%20ni%3A" target="_blank">WEKA ORDER</a>
+</div>
+</nav></header>
+
+<section class="hero" id="home"><div class="hero-content">
+<div class="eyebrow">DAR ES SALAAM · TANZANIA</div>
+<h1 id="heroTitle" data-i="heroTitle">Tunachakata Vioo kwa Order. <span>Vipimo Vyako, Kazi Yetu.</span></h1>
+<p id="heroText" data-i="heroText">Leta vipimo au mchoro wako, tutakuandalia kioo kilicho tayari kufungwa.</p>
+<div class="hero-chips">
+<span data-i="chip1">Tempered</span><span data-i="chip2">Laminated</span>
+<span data-i="chip3">Insulated</span><span data-i="chip4">Vifaa vya Vioo</span>
+</div>
+<a class="btn-gold" data-i="orderWa" href="https://wa.me/255789520753?text=Habari%20JAVA%20GLASS%2C%20nataka%20kuweka%20order.%20Vipimo%20vyangu%20ni%3A" target="_blank">WEKA ORDER WHATSAPP</a>
 </div></section>
-<section class="section soft" id="products"><div class="section-head"><div><div class="eyebrow">OUR SOLUTIONS</div><h2>Glass Products & Services</h2></div><p>Explore glass solutions designed for beauty, safety and everyday performance.</p></div>
-<div class="grid" id="productGrid">
-<article class="card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Glass architecture"><div class="card-body"><h3>Tempered Glass</h3><p>Strong, refined glass solutions for modern architectural applications.</p><a class="textlink" href="#quote">ENQUIRE ABOUT THIS　↗</a></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="Glass interiors"><div class="card-body"><h3>Glass Partitions</h3><p>Elegant partitions that create bright and functional spaces.</p><a class="textlink" href="#quote">ENQUIRE ABOUT THIS　↗</a></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Glass doors"><div class="card-body"><h3>Glass Doors</h3><p>Beautiful glass doors designed for contemporary spaces.</p><a class="textlink" href="#quote">ENQUIRE ABOUT THIS　↗</a></div></article>
-</div></section>
-<section class="section dark" id="viewer"><div class="section-head"><div><div class="eyebrow">EXPLORE IN THREE DIMENSIONS</div><h2>Experience Glass Differently.</h2></div><p>Rotate, zoom and explore our available 3D glass models.</p></div>
-<div class="viewer" id="modelViewer"><div class="viewer-placeholder"><h3>3D Showroom</h3><p>3D product models will appear here when uploaded by our team.</p></div></div><div id="modelList" class="actions"></div>
+
+<section class="section" id="about" data-cat="about">
+<div class="head"><div class="eyebrow" data-i="s1e">1 · UTAMBULISHO WA COMPANY</div>
+<h2 data-i="s1t">JAVA GLASS Ni Nani?</h2><div class="gold-line"></div></div>
+<div class="intro-wrap"><div class="intro-card">
+<img data-id="intro-image" src="https://cms.reasonlabs.com/cdn/shutterstock_417862294_scaled_107b7323c8.jpg" alt="">
+<div class="intro-text" id="introText">
+<h3 id="introTitleEl" data-i="introTitle">Kioo Chako, <span>Kimeandaliwa kwa Usahihi.</span></h3>
+<p id="introDescEl" data-i="about1">JAVA GLASS ni company ya kuchakata vioo kwa order iliyopo Dar es Salaam, Tanzania.</p>
+<p data-i="about2">Shughuli zetu: kukata, kupolish, cutout na holes, tempering, lamination, insulation, sandblasting na vifaa vya vioo.</p>
+<div class="points">
+<div class="point"><strong data-i="p1">Vipimo Sahihi</strong><small data-i="p1s">Milimita kwa milimita</small></div>
+<div class="point"><strong data-i="p2">Umaliziaji Safi</strong><small data-i="p2s">Kingo laini na salama</small></div>
+<div class="point"><strong data-i="p3">Inahakikiwa</strong><small data-i="p3s">Kabla ya kuchukua</small></div>
+<div class="point"><strong data-i="p4">Order WhatsApp</strong><small data-i="p4s">Tuma vipimo vyako</small></div>
+</div>
+</div>
+</div></div>
+<div class="category-videos" id="videos-about"></div>
 </section>
-<section class="section" id="projects"><div class="section-head"><div><div class="eyebrow">SELECTED WORK</div><h2>Our Projects</h2></div><p>Discover glass solutions delivered for modern spaces.</p></div>
-<div class="grid" id="projectGrid">
-<article class="card project"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Glass interior"><div class="card-body"><div><h3>Contemporary Spaces</h3><small>Glass solutions</small></div>↗</div></article>
-</div></section>
-<section class="section soft" id="quote"><div class="quote-wrap">
-<div class="quote-info"><div class="eyebrow">LET'S BUILD SOMETHING CLEAR</div><h2>Tell Us About Your Project.</h2><p>Share your requirements and our team will get in touch to discuss a suitable glass solution.</p><p>✉　<span id="contactEmail">Contact our sales team</span></p><p>☎　<span id="contactPhone">+255 610 100 385</span></p><p>⌖　<span id="contactAddress">Dar es Salaam, Tanzania</span></p></div>
-<form class="form" id="quoteForm"><h3 style="margin-top:0">Request a Quotation</h3><div class="fields">
-<div class="field"><label>FULL NAME *</label><input name="full_name" required placeholder="Your name"></div>
-<div class="field"><label>COMPANY</label><input name="company_name" placeholder="Company name (optional)"></div>
-<div class="field"><label>PHONE NUMBER *</label><input name="phone" required placeholder="+255..."></div>
-<div class="field"><label>EMAIL</label><input name="email" type="email" placeholder="name@example.com"></div>
-<div class="field"><label>SERVICE / PRODUCT *</label><select name="service" required><option value="">Select service</option><option>Tempered Glass</option><option>Non-Tempered Glass</option><option>Laminated Glass</option><option>Insulated Glass</option><option>Glass Doors</option><option>Glass Windows</option><option>Glass Partitions</option><option>Shower Enclosures</option><option>Glass Railings</option><option>Mirrors</option><option>Other</option></select></div>
-<div class="field"><label>GLASS THICKNESS</label><input name="thickness" placeholder="e.g. 10mm"></div>
-<div class="field"><label>WIDTH (MM)</label><input name="width_mm" type="number" min="1" placeholder="Width"></div>
-<div class="field"><label>HEIGHT (MM)</label><input name="height_mm" type="number" min="1" placeholder="Height"></div>
-<div class="field"><label>QUANTITY</label><input name="quantity" placeholder="Quantity"></div>
-<div class="field"><label>PROJECT LOCATION</label><input name="location" placeholder="Location"></div>
-<div class="field full"><label>PROJECT DETAILS</label><textarea name="message" placeholder="Describe what you need..."></textarea></div>
-</div><button class="btn" style="width:100%;margin-top:18px" type="submit">Submit Quotation Request　↗</button><p id="formStatus" class="muted" style="font-size:12px"></p></form>
-</div></section>
-<footer class="footer" id="contact"><div class="footer-grid">
-<div><div class="brand" style="color:white"><span id="footerBrand">JAVA GLASS<small style="color:#90a4b8">PURE GLASS SOLUTIONS</small></span></div><p style="max-width:340px;line-height:1.8;font-size:13px">Premium glass solutions for modern living, working and architectural spaces.</p></div>
-<div><h3>Explore</h3><a href="#about">About Us</a><a href="#products">Products & Solutions</a><a href="#projects">Our Projects</a><a href="#quote">Request a Quote</a></div>
-<div><h3>Get in Touch</h3><a id="footerPhone" href="#quote">+255 610 100 385</a><a id="footerAddress" href="#quote">Dar es Salaam, Tanzania</a><a href="#quote">Contact Sales</a></div>
-</div><div class="footer-bottom"><span>© <span id="year"></span> JAVA GLASS. All rights reserved.</span><span>PURE GLASS SOLUTIONS</span></div></footer>
-<a class="whatsapp" id="waButton" href="https://wa.me/255610100385" target="_blank" rel="noopener">☏ WhatsApp</a>
-<div class="toast" id="toast"></div>
-<script>
-const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
-const configured=!SUPABASE_URL.includes('YOUR_')&&!SUPABASE_ANON_KEY.includes('YOUR_');
-const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let settings={company_name:'JAVA GLASS',tagline:'PURE GLASS SOLUTIONS',phone:'+255 610 100 385',whatsapp:'255610100385',address:'Dar es Salaam, Tanzania'};
-const translations={en:{home:'Home',about:'About',products:'Products',projects:'Projects',quote:'Request a Quote'},sw:{home:'Mwanzo',about:'Kuhusu Sisi',products:'Bidhaa',projects:'Miradi',quote:'Omba Bei'},fr:{home:'Accueil',about:'À propos',products:'Produits',projects:'Projets',quote:'Demander un devis'},ar:{home:'الرئيسية',about:'من نحن',products:'المنتجات',projects:'المشاريع',quote:'اطلب عرض سعر'},zh:{home:'首页',about:'关于我们',products:'产品',projects:'项目',quote:'获取报价'}};
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
-async function logEvent(name,page){if(db)try{await db.from('analytics_events').insert({event_name:name,page,visitor_id:localStorage.jgVisitor||(localStorage.jgVisitor=crypto.randomUUID())})}catch(e){console.warn(e)}}
-function applyLanguage(lang){document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(el=>{let k=el.dataset.i;if(translations[lang]?.[k])el.textContent=translations[lang][k]});localStorage.jgLang=lang}
-document.getElementById('language').value=localStorage.jgLang||'en';
-applyLanguage(document.getElementById('language').value);
-document.getElementById('language').addEventListener('change',e=>applyLanguage(e.target.value));
-async function loadSite(){
-if(!db)return;
-let {data:s}=await db.from('site_settings').select('*').eq('id',1).maybeSingle();
-if(s){
-settings={...settings,...s};
-document.title=settings.company_name+' | '+settings.tagline;
-document.getElementById('brandText').innerHTML=settings.company_name+'<small>'+settings.tagline+'</small>';
-document.getElementById('footerBrand').innerHTML=settings.company_name+'<small style="color:#90a4b8">'+settings.tagline+'</small>';
-if(s.logo_url){let l=document.getElementById('brandLogo');l.src=s.logo_url;l.style.display='block'}
-document.getElementById('topContact').textContent=settings.address+'　|　'+settings.phone;
-document.getElementById('contactPhone').textContent=settings.phone;
-document.getElementById('contactAddress').textContent=settings.address;
-document.getElementById('footerPhone').textContent=settings.phone;
-document.getElementById('footerAddress').textContent=settings.address;
-document.getElementById('waButton').href='https://wa.me/'+String(settings.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent('Hello '+settings.company_name+', I would like to enquire about your glass solutions.');
+
+<section class="section light" id="glass" data-cat="glass">
+<div class="head"><div class="eyebrow" data-i="s2e">2 · AINA ZA VIOO</div>
+<h2 data-i="s2t">Chagua Kioo Chako</h2><div class="gold-line"></div>
+<p data-i="slideHint">Slide pembeni kuona zaidi.</p></div>
+<div class="slider" id="glassSlider"></div>
+<div class="hint" data-i="slide">← Slide →</div>
+<div class="category-videos" id="videos-glass"></div>
+</section>
+
+<section class="section" id="tempered" data-cat="tempered">
+<div class="head"><div class="eyebrow" data-i="s3e">3 · MCHAKATO WA TEMPERED GLASS</div>
+<h2 data-i="s3t">Hatua za Tempered</h2><div class="gold-line"></div>
+<p data-i="s3p">Cut, Polish, Cutout na Holes kama zipo, kisha Tempered mwisho.</p></div>
+<div class="slider" id="temperedSlider"></div>
+<div class="hint" data-i="slide">← Slide →</div>
+<div class="category-videos" id="videos-tempered"></div>
+</section>
+
+<section class="section light" id="process" data-cat="process">
+<div class="head"><div class="eyebrow" data-i="s4e">4 · LAMINATION NA INSULATION</div>
+<h2 data-i="s4t">Michakato Miwili Muhimu</h2><div class="gold-line"></div></div>
+<div class="slider" id="processSlider"></div>
+<div class="hint" data-i="slide">← Slide →</div>
+<div class="category-videos" id="videos-process"></div>
+</section>
+
+<section class="section" id="accessories" data-cat="accessory">
+<div class="head"><div class="eyebrow" data-i="s5e">5 · VIFAA VYA GLASS</div>
+<h2 data-i="s5t">Vifaa Muhimu</h2><div class="gold-line"></div></div>
+<div class="slider" id="accessorySlider"></div>
+<div class="hint" data-i="slide">← Slide →</div>
+<div class="category-videos" id="videos-accessory"></div>
+</section>
+
+<section class="section dark" id="projects" data-cat="project">
+<div class="head"><div class="eyebrow" data-i="s6e">6 · PROJECTS</div>
+<h2 data-i="s6t">Kazi Tunazoandalia Vioo</h2><div class="gold-line"></div></div>
+<div class="slider" id="projectSlider"></div>
+<div class="hint" data-i="slide">← Slide →</div>
+<div class="category-videos" id="videos-project"></div>
+</section>
+
+<div id="customCategories"></div>
+
+<section class="section" id="contact">
+<div class="head"><div class="eyebrow" data-i="s7e">7 · MAWASILIANO</div>
+<h2 data-i="s7t">Tutumie Vipimo Vyako</h2><div class="gold-line"></div></div>
+<div class="contact">
+<div>
+<div class="contact-item"><div class="contact-symbol">⌖</div><div><strong data-i="location">MAHALI</strong><small>Dar es Salaam, Tanzania</small></div></div>
+<div class="contact-item"><div class="contact-symbol">☎</div><div><strong data-i="phone">SIMU / WHATSAPP</strong><small id="phoneText">+255 789 520 753</small></div></div>
+<div class="contact-item"><div class="contact-symbol">◷</div><div><strong data-i="hours">MUDA WA KAZI</strong><small data-i="hoursText">Jumatatu – Jumamosi</small></div></div>
+</div>
+<div class="contact-card">
+<h3 data-i="ctaTitle">Uko Tayari Kuweka Order?</h3>
+<p data-i="ctaText">Bonyeza hapa chini, andika aina ya kioo, unene na vipimo vyako.</p>
+<a class="btn-gold" data-i="orderWa2" href="https://wa.me/255789520753?text=Habari%20JAVA%20GLASS%2C%20nataka%20kuweka%20order.%20Vipimo%20vyangu%20ni%3A" target="_blank">AGIZA KWA WHATSAPP →</a>
+</div>
+</div>
+</section>
+
+<footer>
+<span>© <span id="year"></span> JAVA GLASS. <span data-i="rights">HAKI ZOTE ZIMEHIFADHIWA.</span></span>
+<span>PURE GLASS SOLUTIONS</span>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/255789520753" target="_blank">☏</a>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, onSnapshot, setDoc, updateDoc, increment, arrayUnion }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDnbg7QVV-2_sfMNYpq1CDPxv2QylZvZHM",
+  authDomain: "website-ea670.firebaseapp.com",
+  projectId: "website-ea670",
+  storageBucket: "website-ea670.firebasestorage.app",
+  messagingSenderId: "483956857495",
+  appId: "1:483956857495:web:1251fb19f930ddfad127d2"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+const siteRef = doc(db,'javaGlass','site');
+const statsRef = doc(db,'javaGlass','stats');
+const WA='https://wa.me/255789520753?text=';
+let LANG='sw';
+function pick(value,fallback){
+if(value==null||value==='')return fallback||'';
+if(typeof value==='string')return value;
+return value[LANG]||value.en||value.sw||fallback||'';
 }
-let {data:products}=await db.from('products').select('*').eq('active',true).order('created_at',{ascending:false});
-if(products?.length){
-document.getElementById('productGrid').innerHTML=products.map(p=>`<article class="card"><img src="${p.image_urls?.[0]||'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'}" alt="${esc(p.name)}"><div class="card-body"><h3>${esc(p.name)}</h3><p>${esc(p.description||'Explore this glass solution.')}</p><a class="textlink" href="#quote" onclick="prefill('${esc(p.name)}')">ENQUIRE ABOUT THIS　↗</a></div></article>`).join('');
-let models=products.filter(p=>p.model_url);
-if(models.length){
-document.getElementById('modelViewer').innerHTML=`<model-viewer id="activeModel" src="${models[0].model_url}" camera-controls auto-rotate shadow-intensity="1" ar></model-viewer>`;
-document.getElementById('modelList').innerHTML=models.map((m,i)=>`<button class="btn ${i?'outline':''}" onclick="showModel('${m.model_url}')">${esc(m.name)}</button>`).join('');
-}}
-let {data:projects}=await db.from('projects').select('*').eq('active',true).order('created_at',{ascending:false}).limit(9);
-if(projects?.length)document.getElementById('projectGrid').innerHTML=projects.map(p=>`<article class="card project"><img src="${p.image_urls?.[0]||''}" alt="${esc(p.title)}"><div class="card-body"><div><h3>${esc(p.title)}</h3><small>${esc(p.location||p.category||'JAVA GLASS project')}</small></div>↗</div></article>`).join('');
+const DATA={
+glass:[
+['Clear Glass','Kioo angavu kinachoruhusu mwanga kupita. Kwa madirisha, milango, partitions na rafu.','https://menspred.com/wp-content/uploads/2018/02/float-clear-staklo-menspred-1a-1200x547.jpg'],
+['Dark Grey','Kioo cha kijivu kilichokolea, kinapunguza jua na mng\'ao.','https://static.windowfilms-online.com/product_images/800x800/wf-104-1.jpg?fit=cover'],
+['One Way Dark Grey','Kinaakisi kama kioo cha kujiangalia mchana, faragha ndani.','https://farm5.staticflickr.com/4388/35940323620_a2ebf7b6e3_h.jpg'],
+['One Way Dark Blue','Muonekano wa blue unao akisi, kwa majengo ya kisasa.','https://ak-d.tripcdn.com/images/0203l12000819rgup2F9F_R_960_660_R5_D.jpg'],
+['One Way Green','Muonekano wa kijani unao akisi, faragha na uzuri.','https://ak-d.tripcdn.com/images/0203l12000819rgup2F9F_R_960_660_R5_D.jpg'],
+['T/Bronze','Rangi ya bronze ya joto, muonekano wa kifahari.','https://static.windowfilms-online.com/product_images/800x800/wf-104-1.jpg?fit=cover'],
+['One Way Bronze','Bronze inayoakisi, faragha na muonekano wa dhahabu.','https://static.windowfilms-online.com/product_images/800x800/wf-104-1.jpg?fit=cover'],
+['T/Grey','Kijivu chepesi, kinapunguza mng\'ao kidogo.','https://menspred.com/wp-content/uploads/2018/02/float-clear-staklo-menspred-1a-1200x547.jpg']],
+tempered:[
+['Cut','Tunakata kioo kwa vipimo halisi ulivyoleta.','https://cms.reasonlabs.com/cdn/shutterstock_417862294_scaled_107b7323c8.jpg'],
+['Polish','Kingo zinapolishwa ziwe laini na salama.','https://www.glaserei.cc/uploads/i64J4u8l/201001__F4A4059_4K.jpg'],
+['Cutout','Sehemu za kukatwa kwa fittings na locks, kama zipo.','https://cms.reasonlabs.com/cdn/shutterstock_417862294_scaled_107b7323c8.jpg'],
+['Holes','Mashimo ya handles, hinges na clamps, kama yapo.','https://biggerglassco.com/wp-content/uploads/2022/02/handle.jpg'],
+['Tempered','Mwisho kioo kinatemperwa, kinakuwa imara na salama.','https://www.vsomglass.com/wp-content/uploads/2026/10/Tempered-Laminated-Glass-3.jpg']],
+process:[
+['Lamination','Vioo vinaunganishwa na tabaka imara katikati. Kikivunjika, vipande hushikamana na tabaka hilo.','https://www.vsomglass.com/wp-content/uploads/2026/10/Tempered-Laminated-Glass-3.jpg'],
+['Insulation','Vioo viwili, spacer na nafasi ya hewa katikati. Hupunguza joto na sauti.','https://windowrepairphoenix.com/wp-content/uploads/2026/09/insulated-unit-spacer-bar-1024x683.jpg']],
+accessory:[
+['Double Door Handles','Handles jozi za double door.','https://biggerglassco.com/wp-content/uploads/2022/02/handle.jpg'],
+['Shower Fittings','Hinges, handles na clamps za shower.','https://aaasolarcleaningservices.com/_next/image?url=https%3A%2F%2Fik.imagekit.io%2F4wu305uo4%2Fimage_xzKmF1kWI.jpg&w=1920&q=75'],
+['Spider Fittings','Spider za kushikilia facade glass.','https://titone.in/images/spider-fittings.jpg'],
+['Roller Channels','Roller na channel za sliding.','https://www.izmirkatlanircam.com/_next/image?url=%2Fassets%2Fimages%2Fkatlanir-cam%2Fsurme-sistemler%2Fizmir-surme-sistem-kesit-detay.webp&w=3840&q=75'],
+['Floor Springs','Floor spring ya frameless door.','https://vidracariaportoalegre.com/assets/img/og/portas-de-vidro-mola-piso.jpg'],
+['Patch Fittings','Patch za kona za frameless doors.','https://rukmini1.flixcart.com/image/1500/1500/xif0q/patch-fitting/x/e/2/12-floor-spring-for-glass-door-patch-top-patch-lock-for-glass-original-imagwmbxkm3pfzzg.jpeg?q=70'],
+['U Channels','Channel za partition glass.','https://bnaluminium.com/wp-content/uploads/IMG_20230626_121756_256.webp'],
+['Glass Clamps','Clamps za ngazi, balcony na shower.','https://www.deluxeshowerdoors.com/wp-content/uploads/2026/08/content_20260818_082037.jpg'],
+['Glass Locks','Locks za milango ya vioo.','https://biggerglassco.com/wp-content/uploads/2022/02/handle.jpg'],
+['Shower Handles','Handles za milango ya shower.','https://aaasolarcleaningservices.com/_next/image?url=https%3A%2F%2Fik.imagekit.io%2F4wu305uo4%2Fimage_xzKmF1kWI.jpg&w=1920&q=75']],
+project:[
+['Nyumba na Balcony','Madirisha makubwa na balcony ya kioo.','https://ak-d.tripcdn.com/images/0203l12000819rgup2F9F_R_960_660_R5_D.jpg'],
+['Shower Enclosures','Shower za vioo.','https://aaasolarcleaningservices.com/_next/image?url=https%3A%2F%2Fik.imagekit.io%2F4wu305uo4%2Fimage_xzKmF1kWI.jpg&w=1920&q=75'],
+['Ngazi za Vioo','Glass railing pembeni ya ngazi.','https://www.millenniumglass.com.au/assets/galleries/poolfence-balustrade/FRAMELESS%20STAIR%20CASE%20BALUSTRADE.jpg'],
+['Office Partitions','Partition za vioo ofisini.','https://bnaluminium.com/wp-content/uploads/IMG_20230626_121756_256.webp'],
+['Double Doors','Milango miwili ya vioo.','https://biggerglassco.com/wp-content/uploads/2022/02/handle.jpg'],
+['Majengo ya Vioo','Facade za vioo kwa majengo.','https://ak-d.tripcdn.com/images/0203l12000819rgup2F9F_R_960_660_R5_D.jpg']]
+};
+const DESC={
+en:{glass:'Processed to your exact measurements, ready to install.',tempered:'A step in our tempering process, done with precision.',process:'Processed to your measurements for safety and comfort.',accessory:'Quality accessory to complete your glass order.',project:'Glass prepared by us for this kind of job.'},
+fr:{glass:'Traité selon vos mesures exactes, prêt à installer.',tempered:'Une étape de notre processus de trempe, réalisée avec précision.',process:'Traité selon vos mesures pour la sécurité et le confort.',accessory:'Accessoire de qualité pour compléter votre commande.',project:'Verre préparé par nous pour ce type de travail.'},
+ar:{glass:'يُعالج حسب مقاساتك الدقيقة، جاهز للتركيب.',tempered:'خطوة في عملية التقسية لدينا، تتم بدقة.',process:'يُعالج حسب مقاساتك للسلامة والراحة.',accessory:'إكسسوار عالي الجودة لإكمال طلبك.',project:'زجاج جهزناه لهذا النوع من الأعمال.'},
+zh:{glass:'按您的精确尺寸加工，可直接安装。',tempered:'我们钢化工艺中的一个步骤，精确完成。',process:'按您的尺寸加工，安全舒适。',accessory:'优质配件，完善您的玻璃订单。',project:'我们为这类工程准备的玻璃。'},
+pt:{glass:'Processado nas suas medidas exatas, pronto a instalar.',tempered:'Uma etapa do nosso processo de têmpera, feita com precisão.',process:'Processado nas suas medidas para segurança e conforto.',accessory:'Acessório de qualidade para completar o seu pedido.',project:'Vidro preparado por nós para este tipo de trabalho.'}
+};
+const LABEL={
+sw:{glass:'AINA YA KIOO',process:'MCHAKATO',accessory:'KIFAA',project:'MRADI',video:'VIDEO',order:'AGIZA →'},
+en:{glass:'TYPE OF GLASS',process:'PROCESS',accessory:'ACCESSORY',project:'PROJECT',video:'VIDEO',order:'ORDER →'},
+fr:{glass:'TYPE DE VERRE',process:'PROCESSUS',accessory:'ACCESSOIRE',project:'PROJET',video:'VIDÉO',order:'COMMANDER →'},
+ar:{glass:'نوع الزجاج',process:'العملية',accessory:'إكسسوار',project:'مشروع',video:'فيديو',order:'اطلب ←'},
+zh:{glass:'玻璃种类',process:'工艺',accessory:'配件',project:'项目',video:'视频',order:'下单 →'},
+pt:{glass:'TIPO DE VIDRO',process:'PROCESSO',accessory:'ACESSÓRIO',project:'PROJETO',video:'VÍDEO',order:'PEDIR →'}
+};
+let store={deleted:[],edits:{},added:[],videos:[],company:{},categories:[]};
+async function bumpStats(fields){
+try{await updateDoc(statsRef,fields)}
+catch(e){try{await setDoc(statsRef,{visits:[],categories:{},languages:{},orders:0},{merge:true});
+await updateDoc(statsRef,fields)}catch(err){}}
 }
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function prefill(v){document.querySelector('[name=service]').value=v;document.getElementById('quote').scrollIntoView({behavior:'smooth'})}
-function showModel(url){document.getElementById('modelViewer').innerHTML=`<model-viewer src="${url}" camera-controls auto-rotate shadow-intensity="1" ar style="width:100%;height:420px"></model-viewer>`}
-document.getElementById('quoteForm').addEventListener('submit',async e=>{
-e.preventDefault();
-let f=new FormData(e.target),data=Object.fromEntries(f.entries());
-['width_mm','height_mm'].forEach(k=>data[k]=data[k]?Number(data[k]):null);
-if(!db){document.getElementById('formStatus').textContent='Website database is not configured yet. Please contact us through WhatsApp.';return}
-let {data:row,error}=await db.from('quotations').insert(data).select('reference').single();
-if(error){document.getElementById('formStatus').textContent='Unable to submit right now. Please contact us on WhatsApp.';console.error(error);return}
-await logEvent('quotation_submitted','/');
-document.getElementById('formStatus').textContent='Thank you. Your request reference is '+row.reference+'. Our team will contact you.';
-let msg=`Hello JAVA GLASS, I have submitted a quotation request. Reference: ${row.reference}. Name: ${data.full_name}. Service: ${data.service}.`;
-window.open('https://wa.me/'+String(settings.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');
-e.target.reset();
+bumpStats({visits:arrayUnion(Date.now())});
+const seenCats=new Set();
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(en=>{
+if(en.isIntersecting){
+const cat=en.target.dataset.cat;
+if(cat&&!seenCats.has(cat)){
+seenCats.add(cat);
+bumpStats({['categories.'+cat]:increment(1)});
+}
+}
 });
-function animateStats(){
-document.querySelectorAll('[data-count]').forEach(el=>{
-let n=+el.dataset.count,start=0,step=Math.max(1,Math.ceil(n/35));
-let timer=setInterval(()=>{start=Math.min(n,start+step);el.textContent=start+(el.textContent.includes('%')?'%':'+');if(start>=n)clearInterval(timer)},30);
+},{threshold:.35});
+document.querySelectorAll('[data-cat]').forEach(s=>observer.observe(s));
+document.addEventListener('click',e=>{
+if(e.target.closest('a[href*="wa.me"]'))bumpStats({orders:increment(1)});
 });
+function card(type,item,i,order,step){
+const id=type+'-'+i;
+if(store.deleted.includes(id))return '';
+const e=store.edits[id]||{};
+const title=pick(e.title,item[0]);
+const fallbackDesc=LANG==='sw'?item[1]:((DESC[LANG]&&DESC[LANG][type])||item[1]);
+const desc=pick(e.desc,fallbackDesc);
+const img=e.img||item[2];
+const lab=LABEL[LANG]||LABEL.sw;
+return `<article class="slide" data-id="${id}"><img src="${img}" alt="">
+<div class="slide-body">${step?`<div class="step-num">${i+1}</div>`:`<span>${lab[type]||''}</span>`}
+<h3>${title}</h3><p>${desc}</p>
+${order?`<a target="_blank" href="${WA}${encodeURIComponent('Habari JAVA GLASS, nataka order ya '+title+'. Vipimo:')}">${lab.order}</a>`:''}
+</div></article>`;
 }
-let obs=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');obs.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(x=>obs.observe(x));
+function addedCards(type){
+const lab=LABEL[LANG]||LABEL.sw;
+return (store.added||[]).filter(a=>a.type===type)
+.map(a=>{
+const title=pick(a.title,'');
+const desc=pick(a.desc,'');
+return `<article class="slide"><img src="${a.img}" alt="">
+<div class="slide-body"><span>${lab[type]||''}</span><h3>${title}</h3><p>${desc}</p>
+<a target="_blank" href="${WA}${encodeURIComponent('Habari JAVA GLASS, nataka order ya '+title+'. Vipimo:')}">${lab.order}</a>
+</div></article>`}).join('');
+}
+function videoHTML(cat){
+const vids=(store.videos||[]).filter(v=>v.category===cat);
+if(!vids.length)return '';
+const lab=LABEL[LANG]||LABEL.sw;
+return `<div class="video-label">${lab.video}</div>
+<div class="slider">`+vids.map(v=>`
+<article class="video-slide">
+<div class="video-box"><video controls preload="metadata" src="${v.src}"></video></div>
+<div class="slide-body"><span>${lab.video}</span><h3>${pick(v.title,'')}</h3></div>
+</article>`).join('')+`</div>`;
+}
+function renderAll(){
+document.getElementById('glassSlider').innerHTML=
+DATA.glass.map((x,i)=>card('glass',x,i,true)).join('')+addedCards('glass');
+document.getElementById('temperedSlider').innerHTML=
+DATA.tempered.map((x,i)=>card('tempered',x,i,false,true)).join('')+addedCards('tempered');
+document.getElementById('processSlider').innerHTML=
+DATA.process.map((x,i)=>card('process',x,i,true)).join('')+addedCards('process');
+document.getElementById('accessorySlider').innerHTML=
+DATA.accessory.map((x,i)=>card('accessory',x,i,true)).join('')+addedCards('accessory');
+document.getElementById('projectSlider').innerHTML=
+DATA.project.map((x,i)=>card('project',x,i,false)).join('')+addedCards('project');
+document.getElementById('customCategories').innerHTML=
+(store.categories||[]).map(cat=>{
+const name=pick(cat.name,'');
+const items=addedCards(cat.id);
+const vids=videoHTML(cat.id);
+if(!items&&!vids)return '';
+return `<section class="section" data-cat="${cat.id}">
+<div class="head"><div class="eyebrow">${name.toUpperCase()}</div>
+<h2>${name}</h2><div class="gold-line"></div></div>
+${items?`<div class="slider">${items}</div>`:''}
+${vids}</section>`;
+}).join('');
+['about','glass','tempered','process','accessory','project'].forEach(cat=>{
+const box=document.getElementById('videos-'+cat);
+if(box)box.innerHTML=videoHTML(cat);
+});
+const introEdit=store.edits['intro-text']||{};
+const introTitleEl=document.getElementById('introTitleEl');
+const introDescEl=document.getElementById('introDescEl');
+if(introTitleEl&&pick(introEdit.title,''))introTitleEl.textContent=pick(introEdit.title,'');
+if(introDescEl&&pick(introEdit.desc,''))introDescEl.textContent=pick(introEdit.desc,'');
+const introImg=document.querySelector('[data-id="intro-image"]');
+if(introImg){
+introImg.style.display=store.deleted.includes('intro-image')?'none':'';
+if(store.edits['intro-image']&&store.edits['intro-image'].img)
+introImg.src=store.edits['intro-image'].img;
+}
+const introText=document.getElementById('introText');
+if(introText)introText.style.display=
+store.deleted.includes('intro-text')?'none':'';
+const c=store.company||{};
+if(c.heroImage)document.querySelector('.hero').style.backgroundImage=
+`linear-gradient(90deg,rgba(4,16,27,.94),rgba(4,16,27,.45)),url('${c.heroImage}')`;
+const heroTitle=pick(c.heroTitle,'');
+const heroText=pick(c.heroText,'');
+if(heroTitle)document.getElementById('heroTitle').textContent=heroTitle;
+if(heroText)document.getElementById('heroText').textContent=heroText;
+if(c.phone){
+document.getElementById('phoneText').textContent='+'+c.phone;
+document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{
+a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+c.phone)});
+}
+}
+renderAll();
+onSnapshot(siteRef,snap=>{
+if(snap.exists()){
+store={deleted:[],edits:{},added:[],videos:[],company:{},categories:[],...snap.data()};
+renderAll();
+}
+});
+const T={
+sw:{order:"WEKA ORDER",heroTitle:"Tunachakata Vioo kwa Order. <span>Vipimo Vyako, Kazi Yetu.</span>",heroText:"Leta vipimo au mchoro wako, tutakuandalia kioo kilicho tayari kufungwa.",chip1:"Tempered",chip2:"Laminated",chip3:"Insulated",chip4:"Vifaa vya Vioo",orderWa:"WEKA ORDER WHATSAPP",orderWa2:"AGIZA KWA WHATSAPP →",s1e:"1 · UTAMBULISHO WA COMPANY",s1t:"JAVA GLASS Ni Nani?",introTitle:"Kioo Chako, <span>Kimeandaliwa kwa Usahihi.</span>",about1:"JAVA GLASS ni company ya kuchakata vioo kwa order iliyopo Dar es Salaam, Tanzania. Wateja hutuletea vipimo na order zao, sisi tunaandaa vioo vyao kwa kazi iliyo mbele yao.",about2:"Shughuli zetu: kukata, kupolish, cutout na holes, tempering, lamination, insulation, sandblasting na vifaa vya vioo. Tunawahudumia mafundi, wakandarasi, wamiliki wa nyumba, ofisi na maduka.",p1:"Vipimo Sahihi",p1s:"Milimita kwa milimita",p2:"Umaliziaji Safi",p2s:"Kingo laini na salama",p3:"Inahakikiwa",p3s:"Kabla ya kuchukua",p4:"Order WhatsApp",p4s:"Tuma vipimo vyako",s2e:"2 · AINA ZA VIOO",s2t:"Chagua Kioo Chako",slideHint:"Slide pembeni kuona zaidi.",slide:"← Slide →",s3e:"3 · MCHAKATO WA TEMPERED GLASS",s3t:"Hatua za Tempered",s3p:"Cut, Polish, Cutout na Holes kama zipo, kisha Tempered mwisho.",s4e:"4 · LAMINATION NA INSULATION",s4t:"Michakato Miwili Muhimu",s5e:"5 · VIFAA VYA GLASS",s5t:"Vifaa Muhimu",s6e:"6 · PROJECTS",s6t:"Kazi Tunazoandalia Vioo",s7e:"7 · MAWASILIANO",s7t:"Tutumie Vipimo Vyako",location:"MAHALI",phone:"SIMU / WHATSAPP",hours:"MUDA WA KAZI",hoursText:"Jumatatu – Jumamosi",ctaTitle:"Uko Tayari Kuweka Order?",ctaText:"Bonyeza hapa chini, andika aina ya kioo, unene na vipimo vyako.",rights:"HAKI ZOTE ZIMEHIFADHIWA."},
+en:{order:"PLACE ORDER",heroTitle:"We Process Glass on Order. <span>Your Measurements, Our Craft.</span>",heroText:"Bring your measurements or drawing, we prepare glass ready to install.",chip1:"Tempered",chip2:"Laminated",chip3:"Insulated",chip4:"Glass Accessories",orderWa:"ORDER ON WHATSAPP",orderWa2:"ORDER VIA WHATSAPP →",s1e:"1 · ABOUT THE COMPANY",s1t:"Who Is JAVA GLASS?",introTitle:"Your Glass, <span>Prepared with Precision.</span>",about1:"JAVA GLASS is a glass processing company in Dar es Salaam, Tanzania. Customers bring us their measurements and orders, and we prepare their glass for the job ahead.",about2:"Our work: cutting, polishing, cutouts and holes, tempering, lamination, insulation, sandblasting and glass accessories. We serve fundis, contractors, homeowners, offices and shops.",p1:"Exact Measurements",p1s:"Millimetre by millimetre",p2:"Clean Finishing",p2s:"Smooth, safe edges",p3:"Checked",p3s:"Before collection",p4:"WhatsApp Orders",p4s:"Send your measurements",s2e:"2 · TYPES OF GLASS",s2t:"Choose Your Glass",slideHint:"Slide sideways to see more.",slide:"← Slide →",s3e:"3 · TEMPERED GLASS PROCESS",s3t:"Tempering Steps",s3p:"Cut, Polish, Cutout and Holes if present, then Tempered last.",s4e:"4 · LAMINATION AND INSULATION",s4t:"Two Important Processes",s5e:"5 · GLASS ACCESSORIES",s5t:"Important Accessories",s6e:"6 · PROJECTS",s6t:"Jobs We Prepare Glass For",s7e:"7 · CONTACT",s7t:"Send Us Your Measurements",location:"LOCATION",phone:"PHONE / WHATSAPP",hours:"BUSINESS HOURS",hoursText:"Monday – Saturday",ctaTitle:"Ready to Place Your Order?",ctaText:"Tap below and write the glass type, thickness and measurements.",rights:"ALL RIGHTS RESERVED."},
+fr:{order:"COMMANDER",heroTitle:"Nous Traitons le Verre sur Commande. <span>Vos Mesures, Notre Métier.</span>",heroText:"Apportez vos mesures ou votre dessin, nous préparons un verre prêt à installer.",chip1:"Trempé",chip2:"Feuilleté",chip3:"Isolant",chip4:"Accessoires en Verre",orderWa:"COMMANDER SUR WHATSAPP",orderWa2:"COMMANDER VIA WHATSAPP →",s1e:"1 · L'ENTREPRISE",s1t:"Qui Est JAVA GLASS ?",introTitle:"Votre Verre, <span>Préparé avec Précision.</span>",about1:"JAVA GLASS est une entreprise de traitement du verre à Dar es Salaam, en Tanzanie. Les clients nous apportent leurs mesures et leurs commandes, et nous préparons leur verre.",about2:"Nos activités : découpe, polissage, découpes et trous, trempe, feuilletage, isolation, sablage et accessoires en verre. Nous servons artisans, entrepreneurs, propriétaires, bureaux et magasins.",p1:"Mesures Exactes",p1s:"Millimètre par millimètre",p2:"Finition Propre",p2s:"Bords lisses et sûrs",p3:"Contrôlé",p3s:"Avant la collecte",p4:"Commande WhatsApp",p4s:"Envoyez vos mesures",s2e:"2 · TYPES DE VERRE",s2t:"Choisissez Votre Verre",slideHint:"Faites glisser pour voir plus.",slide:"← Glisser →",s3e:"3 · PROCESSUS DU VERRE TREMPÉ",s3t:"Étapes de Trempe",s3p:"Découpe, Polissage, Découpes et Trous si présents, puis Trempe en dernier.",s4e:"4 · FEUILLETAGE ET ISOLATION",s4t:"Deux Processus Importants",s5e:"5 · ACCESSOIRES EN VERRE",s5t:"Accessoires Importants",s6e:"6 · PROJETS",s6t:"Travaux Que Nous Préparons",s7e:"7 · CONTACT",s7t:"Envoyez Vos Mesures",location:"ADRESSE",phone:"TÉLÉPHONE / WHATSAPP",hours:"HORAIRES",hoursText:"Lundi – Samedi",ctaTitle:"Prêt à Commander ?",ctaText:"Appuyez ci-dessous et écrivez le type de verre, l'épaisseur et les mesures.",rights:"TOUS DROITS RÉSERVÉS."},
+ar:{order:"اطلب الآن",heroTitle:"نعالج الزجاج حسب الطلب. <span>مقاساتك، حرفتنا.</span>",heroText:"أحضر مقاساتك أو رسمك، ونجهز لك زجاجًا جاهزًا للتركيب.",chip1:"مقسى",chip2:"مصفح",chip3:"عازل",chip4:"إكسسوارات الزجاج",orderWa:"اطلب عبر واتساب",orderWa2:"اطلب عبر واتساب ←",s1e:"1 · عن الشركة",s1t:"من هي JAVA GLASS؟",introTitle:"زجاجك، <span>يُجهز بدقة.</span>",about1:"JAVA GLASS شركة لمعالجة الزجاج في دار السلام، تنزانيا. يحضر العملاء مقاساتهم وطلباتهم، ونجهز لهم الزجاج للعمل المطلوب.",about2:"أعمالنا: القص، التلميع، الفتحات والثقوب، التقسية، التصفيح، العزل، السفع الرملي وإكسسوارات الزجاج. نخدم الحرفيين والمقاولين وأصحاب المنازل والمكاتب والمحلات.",p1:"مقاسات دقيقة",p1s:"مليمتر بمليمتر",p2:"تشطيب نظيف",p2s:"حواف ناعمة وآمنة",p3:"يتم الفحص",p3s:"قبل الاستلام",p4:"طلب واتساب",p4s:"أرسل مقاساتك",s2e:"2 · أنواع الزجاج",s2t:"اختر زجاجك",slideHint:"مرر جانبًا لرؤية المزيد.",slide:"→ مرر ←",s3e:"3 · عملية الزجاج المقسى",s3t:"خطوات التقسية",s3p:"القص، التلميع، الفتحات والثقوب إن وجدت، ثم التقسية أخيرًا.",s4e:"4 · التصفيح والعزل",s4t:"عمليتان مهمتان",s5e:"5 · إكسسوارات الزجاج",s5t:"إكسسوارات مهمة",s6e:"6 · المشاريع",s6t:"أعمال نجهز لها الزجاج",s7e:"7 · التواصل",s7t:"أرسل لنا مقاساتك",location:"الموقع",phone:"الهاتف / واتساب",hours:"ساعات العمل",hoursText:"الاثنين – السبت",ctaTitle:"جاهز للطلب؟",ctaText:"اضغط بالأسفل واكتب نوع الزجاج والسماكة والمقاسات.",rights:"جميع الحقوق محفوظة."},
+zh:{order:"下订单",heroTitle:"我们按订单加工玻璃。<span>您的尺寸，我们的手艺。</span>",heroText:"带来您的尺寸或图纸，我们准备好可直接安装的玻璃。",chip1:"钢化玻璃",chip2:"夹胶玻璃",chip3:"中空玻璃",chip4:"玻璃配件",orderWa:"通过 WhatsApp 下单",orderWa2:"通过 WhatsApp 下单 →",s1e:"1 · 公司介绍",s1t:"JAVA GLASS 是谁？",introTitle:"您的玻璃，<span>精确准备。</span>",about1:"JAVA GLASS 是坦桑尼亚达累斯萨拉姆的玻璃加工公司。客户带来尺寸和订单，我们为他们准备玻璃。",about2:"我们的业务：切割、抛光、开槽打孔、钢化、夹胶、中空、喷砂和玻璃配件。我们服务于工匠、承包商、房主、办公室和商店。",p1:"尺寸精确",p1s:"精确到毫米",p2:" finishing 干净",p2s:"边缘光滑安全",p3:"取货前检查",p3s:"每片都检查",p4:"WhatsApp 下单",p4s:"发送您的尺寸",s2e:"2 · 玻璃种类",s2t:"选择您的玻璃",slideHint:"左右滑动查看更多。",slide:"← 滑动 →",s3e:"3 · 钢化玻璃工艺",s3t:"钢化步骤",s3p:"切割、抛光、开槽打孔（如有），最后钢化。",s4e:"4 · 夹胶与中空",s4t:"两个重要工艺",s5e:"5 · 玻璃配件",s5t:"重要配件",s6e:"6 · 项目",s6t:"我们准备玻璃的工程",s7e:"7 · 联系我们",s7t:"发送您的尺寸",location:"地址",phone:"电话 / WhatsApp",hours:"营业时间",hoursText:"周一至周六",ctaTitle:"准备下单了吗？",ctaText:"点击下方，写明玻璃类型、厚度和尺寸。",rights:"版权所有。"},
+pt:{order:"FAZER PEDIDO",heroTitle:"Processamos Vidro por Encomenda. <span>As Suas Medidas, o Nosso Ofício.</span>",heroText:"Traga as suas medidas ou desenho, preparamos vidro pronto a instalar.",chip1:"Temperado",chip2:"Laminado",chip3:"Isolante",chip4:"Acessórios de Vidro",orderWa:"PEDIR NO WHATSAPP",orderWa2:"PEDIR VIA WHATSAPP →",s1e:"1 · A EMPRESA",s1t:"Quem É a JAVA GLASS?",introTitle:"O Seu Vidro, <span>Preparado com Precisão.</span>",about1:"A JAVA GLASS é uma empresa de processamento de vidro em Dar es Salaam, Tanzânia. Os clientes trazem as suas medidas e encomendas, e nós preparamos o vidro.",about2:"O nosso trabalho: corte, polimento, recortes e furos, têmpera, laminação, isolamento, jateamento e acessórios de vidro. Servimos artesãos, empreiteiros, proprietários, escritórios e lojas.",p1:"Medidas Exatas",p1s:"Milímetro a milímetro",p2:"Acabamento Limpo",p2s:"Bordas suaves e seguras",p3:"Verificado",p3s:"Antes da recolha",p4:"Pedido WhatsApp",p4s:"Envie as suas medidas",s2e:"2 · TIPOS DE VIDRO",s2t:"Escolha o Seu Vidro",slideHint:"Deslize para ver mais.",slide:"← Deslizar →",s3e:"3 · PROCESSO DO VIDRO TEMPERADO",s3t:"Etapas da Têmpera",s3p:"Corte, Polimento, Recortes e Furos se existirem, depois Têmpera.",s4e:"4 · LAMINAÇÃO E ISOLAMENTO",s4t:"Dois Processos Importantes",s5e:"5 · ACESSÓRIOS DE VIDRO",s5t:"Acessórios Importantes",s6e:"6 · PROJETOS",s6t:"Trabalhos Que Preparamos",s7e:"7 · CONTACTO",s7t:"Envie as Suas Medidas",location:"LOCALIZAÇÃO",phone:"TELEFONE / WHATSAPP",hours:"HORÁRIO",hoursText:"Segunda – Sábado",ctaTitle:"Pronto para Pedir?",ctaText:"Toque abaixo e escreva o tipo de vidro, a espessura e as medidas.",rights:"TODOS OS DIREITOS RESERVADOS."}
+};
+window.enterSite=function(lang){
+LANG=lang;
+const data=T[lang]||T.sw;
+document.documentElement.lang=lang;
+document.body.classList.toggle('rtl',lang==='ar');
+document.querySelectorAll('[data-i]').forEach(el=>{
+const key=el.getAttribute('data-i');
+if(data[key]!==undefined)el.innerHTML=data[key];
+});
+bumpStats({['languages.'+lang]:increment(1)});
+renderAll();
+document.getElementById('currentLang').textContent=lang.toUpperCase();
+document.getElementById('languageScreen').classList.add('hidden');
+window.scrollTo(0,0);
+};
+window.showLanguages=function(){
+document.getElementById('languageScreen').classList.remove('hidden');
+};
 document.getElementById('year').textContent=new Date().getFullYear();
-logEvent('page_view','/');
-loadSite();
-animateStats();
 </script>
 </body>
 </html>
